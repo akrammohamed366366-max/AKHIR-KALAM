@@ -1,0 +1,105 @@
+@import "./styles/tokens.css";
+@import "tailwindcss";
+
+@theme inline {
+  --color-page: var(--color-page);
+  --color-surface: var(--color-surface);
+  --color-surface-placeholder: var(--color-surface-placeholder);
+  --color-border: var(--color-border);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-on-primary: var(--color-on-primary);
+  --color-olive: var(--color-olive);
+  --color-on-olive: var(--color-on-olive);
+  --color-gold: var(--color-gold);
+  --color-on-gold: var(--color-on-gold);
+  --color-dark: var(--color-dark);
+  --color-on-dark: var(--color-on-dark);
+  --color-on-dark-muted: var(--color-on-dark-muted);
+
+  --color-status-new-bg: var(--color-status-new-bg);
+  --color-status-new-text: var(--color-status-new-text);
+  --color-status-confirmed-bg: var(--color-status-confirmed-bg);
+  --color-status-confirmed-text: var(--color-status-confirmed-text);
+  --color-status-packed-bg: var(--color-status-packed-bg);
+  --color-status-packed-text: var(--color-status-packed-text);
+  --color-status-shipped-bg: var(--color-status-shipped-bg);
+  --color-status-shipped-text: var(--color-status-shipped-text);
+  --color-status-delivered-bg: var(--color-status-delivered-bg);
+  --color-status-delivered-text: var(--color-status-delivered-text);
+  --color-status-cancelled-bg: var(--color-status-cancelled-bg);
+  --color-status-cancelled-text: var(--color-status-cancelled-text);
+
+  --color-swatch-terracotta: var(--color-swatch-terracotta);
+  --color-swatch-olive: var(--color-swatch-olive);
+  --color-swatch-brown: var(--color-swatch-brown);
+  --color-swatch-beige: var(--color-swatch-beige);
+  --color-swatch-navy: var(--color-swatch-navy);
+  --color-swatch-cream: var(--color-swatch-cream);
+
+  --font-headline: var(--font-tajawal);
+  --font-title: var(--font-tajawal);
+  --font-body: var(--font-tajawal);
+  --font-label: var(--font-tajawal);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+}
+
+@layer utilities {
+  .text-headline-lg {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
+  }
+  .text-headline-md {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
+  }
+  .text-title-md {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700;
+  }
+  .text-body-md {
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 400;
+  }
+  .text-label-md {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 700;
+  }
+  .text-label-sm {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+  }
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

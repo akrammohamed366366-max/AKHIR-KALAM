@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بازار سوايا — السلة</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f53efa0fe51b5f61===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4522E',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#94411F',
+        'surface': '#FAF7F2',
+        'surface-card': '#FFFFFF',
+        'surface-placeholder': '#EFE8DE',
+        'border': '#E8DFD3',
+        'on-surface': '#2A2420',
+        'on-surface-muted': '#6B5F55',
+        'olive': '#4F6B4A',
+        'on-olive': '#FFFFFF',
+        'featured': '#D4A64A',
+        'on-featured': '#2A2420',
+        'footer': '#2A2420',
+        'on-footer': '#FAF7F2',
+        'on-footer-muted': '#C8C6C2',
+        'status-new-bg': '#E8F1FA',
+        'status-new-text': '#1E4E8C',
+        'status-confirmed-bg': '#FDF3DC',
+        'status-confirmed-text': '#7A5200',
+        'status-shipped-bg': '#E6ECF5',
+        'status-shipped-text': '#1B365D',
+        'status-delivered-bg': '#E6F4EA',
+        'status-delivered-text': '#1E5E32',
+        'status-cancelled-bg': '#FCEAEA',
+        'status-cancelled-text': '#9E2A2B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Tajawal"', 'sans-serif'],
+        'title': ['"Tajawal"', 'sans-serif'],
+        'body': ['"Tajawal"', 'sans-serif'],
+        'label': ['"Tajawal"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col overflow-x-hidden">
+    <!-- Desktop Header -->
+    <header class="bg-surface-card border-b border-border">
+      <div class="max-w-[1280px] mx-auto px-xl py-md flex items-center justify-between gap-lg">
+        <a href="#" class="font-headline text-headline-lg text-on-surface shrink-0" data-design-text-token="headline-lg">بازار سوايا</a>
+
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center flex-1 max-w-md">
+          <input id="search-cart-desktop" type="search" aria-label="ابحث في المتجر" placeholder="ابحث عن منتج" class="w-full rounded border border-border bg-surface text-on-surface placeholder:text-on-surface-muted pr-md pl-xl py-sm font-body text-body-md focus:border-primary focus:ring-0">
+          <button type="submit" aria-label="بحث" class="absolute left-sm inline-flex items-center justify-center text-on-surface-muted hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-lg shrink-0">
+          <a href="#" class="font-label text-label-md text-primary hover:text-primary-hover transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">تسجيل الدخول</a>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="السلة" class="relative inline-flex items-center justify-center rounded border border-border bg-surface-card text-on-surface px-md py-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            <span class="mr-sm font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">3</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-surface border-t border-border px-xl py-xs text-center">
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">الدفع كاش عند الاستلام</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1280px] mx-auto px-xl py-lg flex flex-col gap-lg">
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">السلة</h1>
+
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_360px] gap-xl items-start">
+        <!-- Cart Lines -->
+        <section aria-label="منتجات السلة" class="min-w-0 flex flex-col gap-md">
+          <!-- Line 1 -->
+          <article class="bg-surface-card border border-border rounded p-md flex items-center gap-md">
+            <div class="w-20 shrink-0 aspect-[4/5] rounded-sm bg-surface-placeholder border border-border flex items-center justify-center">
+              <span class="font-body text-body-sm text-on-surface-muted text-center px-xs" data-design-text-token="body-sm">صورة المنتج</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-wrap items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">منتج تجريبي</h2>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">مقاس M / لون أسود</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">250 ج.م</p>
+              </div>
+              <div class="inline-flex items-center rounded border border-border bg-surface">
+                <button type="button" aria-label="تقليل الكمية" class="w-9 h-9 inline-flex items-center justify-center text-on-surface border-l border-border">-</button>
+                <span class="w-10 text-center font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">2</span>
+                <button type="button" aria-label="زيادة الكمية" class="w-9 h-9 inline-flex items-center justify-center text-on-surface border-r border-border">+</button>
+              </div>
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">500 ج.م</span>
+              <button type="button" class="font-body text-body-sm text-primary hover:text-primary-hover" data-design-text-token="body-sm">حذف</button>
+            </div>
+          </article>
+
+          <!-- Line 2 -->
+          <article class="bg-surface-card border border-border rounded p-md flex items-center gap-md">
+            <div class="w-20 shrink-0 aspect-[4/5] rounded-sm bg-surface-placeholder border border-border flex items-center justify-center">
+              <span class="font-body text-body-sm text-on-surface-muted text-center px-xs" data-design-text-token="body-sm">صورة المنتج</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-wrap items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">منتج تجريبي</h2>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">مقاس L / لون طوبي</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">250 ج.م</p>
+              </div>
+              <div class="inline-flex items-center rounded border border-border bg-surface">
+                <button type="button" aria-label="تقليل الكمية" class="w-9 h-9 inline-flex items-center justify-center text-on-surface border-l border-border">-</button>
+                <span class="w-10 text-center font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">1</span>
+                <button type="button" aria-label="زيادة الكمية" class="w-9 h-9 inline-flex items-center justify-center text-on-surface border-r border-border">+</button>
+              </div>
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">250 ج.م</span>
+              <button type="button" class="font-body text-body-sm text-primary hover:text-primary-hover" data-design-text-token="body-sm">حذف</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Summary Box -->
+        <aside aria-label="ملخص السلة" class="bg-surface-card border border-border rounded p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">المجموع الفرعي</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">750 ج.م</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">الشحن بيتحسب في الخطوة الجاية</p>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center w-full rounded bg-primary text-on-primary px-md py-sm font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">إتمام الطلب</span>
+          </button>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Simple Dark Brown Footer -->
+    <footer class="bg-footer text-on-footer">
+      <div class="max-w-[1280px] mx-auto px-xl py-lg flex flex-wrap items-center justify-between gap-md">
+        <span class="font-headline text-title-md text-on-footer" data-design-text-token="title-md">بازار سوايا</span>
+        <nav aria-label="روابط التذييل" class="flex items-center gap-lg">
+          <a href="#" class="font-body text-body-sm text-on-footer-muted hover:text-on-footer" data-design-text-token="body-sm">الشروط والأحكام</a>
+          <a href="#" class="font-body text-body-sm text-on-footer-muted hover:text-on-footer" data-design-text-token="body-sm">سياسة الخصوصية</a>
+          <a href="#" class="font-body text-body-sm text-on-footer-muted hover:text-on-footer" data-design-text-token="body-sm">تواصل عبر واتساب</a>
+        </nav>
+        <p class="font-body text-body-sm text-on-footer-muted tabular-nums" data-design-text-token="body-sm">© 2026 بازار سوايا</p>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

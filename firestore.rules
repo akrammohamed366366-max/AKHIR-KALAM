@@ -1,0 +1,162 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ============ helpers ============
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function realUser() { return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+    function verified() {
+      return realUser() && (request.auth.token.firebase.sign_in_provider == 'google.com'
+                            || request.auth.token.email_verified == true);
+    }
+    // Single hard-coded owner email. Only this exact, verified email is ever admin.
+    function isHardAdmin() {
+      return signedIn() && request.auth.token.email.lower() == 'akrammohamed366366@gmail.com'
+                         && request.auth.token.email_verified == true;
+    }
+    function staffRef() { return /databases/$(database)/documents/staff/$(request.auth.uid); }
+    function isStaff() { return signedIn() && exists(staffRef()) && get(staffRef()).data.active == true; }
+    function isAdmin() { return isHardAdmin() || (isStaff() && get(staffRef()).data.role == 'admin'); }
+    function can(p) {
+      return isHardAdmin()
+        || (isStaff() && (get(staffRef()).data.role == 'admin'
+                          || get(staffRef()).data.permissions.get(p, false) == true));
+    }
+    function tsOk(field) {
+      let ch = request.resource.data.diff(resource.data).affectedKeys();
+      return !ch.hasAny([field]) || request.resource.data[field] == request.time;
+    }
+
+    // ============ public store data ============
+    match /settings/{doc} {
+      allow read: if true;
+      allow write: if can('settings_manage')
+        && request.resource.data.keys().hasAll(['storeName', 'isOrderingOpen', 'minOrder', 'paymentMethods', 'shippingZones']);
+    }
+    match /categories/{id} {
+      allow read: if resource.data.active == true || isStaff() || isHardAdmin();
+      allow write: if can('catalog_manage')
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+    }
+
+    // ============ products ============
+    match /products/{id} {
+      allow read: if resource.data.active == true || isStaff() || isHardAdmin();
+      allow write: if can('catalog_manage')
+        && request.resource.data.keys().hasAll(['name', 'categoryId', 'images', 'variants', 'active', 'updatedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 120
+        && request.resource.data.images is list && request.resource.data.images.size() <= 8
+        && request.resource.data.variants is list
+        && request.resource.data.variants.size() >= 1 && request.resource.data.variants.size() <= 40;
+    }
+
+    // ============ customers ============
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid) && realUser()
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'email', 'addresses', 'createdAt', 'lastLoginAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80
+        && request.resource.data.email == request.auth.token.email.lower()
+        && (request.resource.data.phone == '' || request.resource.data.phone.matches('^01[0125][0-9]{8}$'));
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['name', 'phone', 'addresses', 'lastLoginAt', 'lastOrderAt'])
+        && tsOk('lastLoginAt') && tsOk('lastOrderAt')
+        && (request.resource.data.phone == '' || request.resource.data.phone.matches('^01[0125][0-9]{8}$'));
+      allow delete: if false;
+    }
+
+    // ============ staff (only the hard-coded admin writes) ============
+    match /staff/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isHardAdmin() && uid != request.auth.uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'role', 'preset', 'permissions', 'active', 'createdAt', 'createdBy', 'updatedAt'])
+        && request.resource.data.role in ['admin', 'staff']
+        && request.resource.data.permissions.keys().hasOnly([
+             'orders_view', 'orders_manage', 'catalog_manage', 'reports_view', 'settings_manage']);
+      allow delete: if isHardAdmin() && uid != request.auth.uid;
+    }
+
+    // ============ orders ============
+    function orderShapeOk(d) {
+      return d.keys().hasOnly(['orderNumber', 'ownerId', 'source', 'customer', 'items', 'subtotal', 'shippingFee',
+                               'total', 'shipping', 'notes', 'paymentMethod', 'transferRef', 'paymentStatus', 'status',
+                               'statusLog', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['orderNumber', 'ownerId', 'source', 'customer', 'items', 'subtotal', 'shippingFee',
+                            'total', 'shipping', 'notes', 'paymentMethod', 'paymentStatus', 'status', 'statusLog',
+                            'createdAt', 'updatedAt'])
+        && d.items is list && d.items.size() >= 1 && d.items.size() <= 20
+        && d.subtotal is int && d.shippingFee is int && d.total is int
+        && d.subtotal > 0 && d.shippingFee >= 0 && d.total == d.subtotal + d.shippingFee
+        && d.customer.name is string && d.customer.name.size() > 0 && d.customer.name.size() <= 80
+        && d.customer.phone.matches('^01[0125][0-9]{8}$')
+        && d.notes is string && d.notes.size() <= 300
+        && d.status == 'new' && d.paymentStatus == 'unpaid'
+        && d.paymentMethod == 'cod'
+        && d.createdAt == request.time && d.updatedAt == request.time;
+    }
+
+    function customerNewOrderOk() {
+      let d = request.resource.data;
+      let st = get(/databases/$(database)/documents/settings/store).data;
+      let ctr = getAfter(/databases/$(database)/documents/counters/orders).data;
+      let uPath = /databases/$(database)/documents/users/$(request.auth.uid);
+      return orderShapeOk(d)
+        && d.ownerId == request.auth.uid && d.source == 'web'
+        && st.isOrderingOpen == true
+        && st.paymentMethods.get('cod', false) == true
+        && d.subtotal >= st.minOrder
+        && st.shippingZones[d.shipping.zoneId].active == true
+        && d.shippingFee == st.shippingZones[d.shipping.zoneId].fee
+        && d.shipping.address.street is string && d.shipping.address.street.size() > 0
+        && d.orderNumber == ctr.value
+        && getAfter(uPath).data.lastOrderAt == request.time
+        && request.time > get(uPath).data.get('lastOrderAt', timestamp.date(2000, 1, 1)) + duration.value(2, 'm');
+    }
+
+    function staffNewOrderOk() {
+      let d = request.resource.data;
+      let ctr = getAfter(/databases/$(database)/documents/counters/orders).data;
+      return orderShapeOk(d) && d.ownerId == null && d.source == 'manual' && d.orderNumber == ctr.value;
+    }
+
+    function ownerCancelOk() {
+      let ch = request.resource.data.diff(resource.data).affectedKeys();
+      return isOwner(resource.data.ownerId)
+        && resource.data.status == 'new' && request.resource.data.status == 'cancelled'
+        && ch.hasOnly(['status', 'updatedAt', 'statusLog', 'cancelReason'])
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function staffUpdateOk() {
+      let before = resource.data;
+      let after = request.resource.data;
+      let ch = after.diff(before).affectedKeys();
+      return ch.hasOnly(['status', 'updatedAt', 'statusLog', 'paymentStatus', 'cancelReason'])
+        && after.updatedAt == request.time
+        && after.status in ['new', 'confirmed', 'packed', 'shipped', 'delivered', 'cancelled']
+        && (!ch.hasAny(['paymentStatus']) || after.paymentStatus in ['paid', 'unpaid'])
+        && can('orders_manage');
+    }
+
+    match /orders/{id} {
+      allow read: if can('orders_view')
+        || (signedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if (verified() && customerNewOrderOk()) || (can('orders_manage') && staffNewOrderOk());
+      allow update: if ownerCancelOk() || (isStaff() && staffUpdateOk()) || (isHardAdmin() && staffUpdateOk());
+      allow delete: if false;
+    }
+
+    match /counters/{doc} {
+      allow read: if verified() || isStaff() || isHardAdmin();
+      allow create: if isHardAdmin() && request.resource.data.keys().hasOnly(['value', 'lastOrderId'])
+        && request.resource.data.value == 1000;
+      allow update: if (verified() || can('orders_manage'))
+        && request.resource.data.keys().hasOnly(['value', 'lastOrderId'])
+        && request.resource.data.value == resource.data.value + 1
+        && !exists(/databases/$(database)/documents/orders/$(request.resource.data.lastOrderId))
+        && existsAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastOrderId));
+    }
+  }
+}

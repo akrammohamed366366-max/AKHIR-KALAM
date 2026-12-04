@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بازار سوايا — لوحة التحكم: الموظفين</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f53efa0fe51b5f61===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4522E',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#94411F',
+        'surface': '#FAF7F2',
+        'surface-card': '#FFFFFF',
+        'surface-placeholder': '#EFE8DE',
+        'border': '#E8DFD3',
+        'on-surface': '#2A2420',
+        'on-surface-muted': '#6B5F55',
+        'olive': '#4F6B4A',
+        'on-olive': '#FFFFFF',
+        'featured': '#D4A64A',
+        'on-featured': '#2A2420',
+        'footer': '#2A2420',
+        'on-footer': '#FAF7F2',
+        'on-footer-muted': '#C8C6C2',
+        'status-new-bg': '#E8F1FA',
+        'status-new-text': '#1E4E8C',
+        'status-confirmed-bg': '#FDF3DC',
+        'status-confirmed-text': '#7A5200',
+        'status-shipped-bg': '#E6ECF5',
+        'status-shipped-text': '#1B365D',
+        'status-delivered-bg': '#E6F4EA',
+        'status-delivered-text': '#1E5E32',
+        'status-cancelled-bg': '#FCEAEA',
+        'status-cancelled-text': '#9E2A2B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Tajawal"', 'sans-serif'],
+        'title': ['"Tajawal"', 'sans-serif'],
+        'body': ['"Tajawal"', 'sans-serif'],
+        'label': ['"Tajawal"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface overflow-x-hidden">
+    <!-- Right Sidebar (RTL, 240px) -->
+    <aside class="w-[240px] shrink-0 bg-footer text-on-footer min-h-screen flex flex-col justify-between border-l border-border">
+      <div class="flex flex-col">
+        <div class="px-md py-lg border-b border-on-surface-muted">
+          <a href="#" class="font-headline text-headline-md text-on-footer" data-design-text-token="headline-md">بازار سوايا</a>
+        </div>
+        <nav aria-label="قائمة الإدارة" class="p-sm flex flex-col gap-xs">
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md">نظرة عامة</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="body-md">الطلبات</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">add_shopping_cart</span>
+            <span data-design-text-token="body-md">طلب يدوي</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="body-md">المنتجات</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-on-surface-muted text-surface-card font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">group</span>
+            <span data-design-text-token="label-md">الموظفين</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-md">الإعدادات</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-sm border-t border-on-surface-muted flex flex-col gap-xs">
+        <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">storefront</span>
+          <span data-design-text-token="body-md">عرض المتجر</span>
+        </a>
+        <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="body-md">تسجيل الخروج</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="bg-surface-card border-b border-border px-lg py-md flex items-center justify-between gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">الموظفين</h1>
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">person</span>
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">سارة محمود</span>
+        </div>
+      </header>
+
+      <!-- Staff Content -->
+      <main class="p-lg flex flex-col gap-lg">
+        <!-- Search by Email & Results -->
+        <section aria-label="إضافة موظف" class="bg-surface-card border border-border rounded p-md flex flex-col gap-md">
+          <div class="flex flex-col gap-xs max-w-[440px]">
+            <label for="staff-email-search" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ابحث بالبريد الإلكتروني</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute right-sm pointer-events-none" aria-hidden="true">search</span>
+              <input id="staff-email-search" type="search" minlength="3" placeholder="ابحث بالبريد الإلكتروني" class="w-full rounded-sm border border-border bg-surface text-on-surface pr-xl pl-sm py-sm font-body text-body-md focus:border-primary focus:ring-0">
+            </div>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">أدخل 3 أحرف على الأقل للبحث</span>
+          </div>
+
+          <!-- Search Results List -->
+          <div class="border border-border rounded divide-y divide-border">
+            <div class="px-md py-sm flex items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-sm">
+                    <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">أحمد سامي</span>
+                    <span class="inline-block px-sm py-xs rounded-sm bg-olive text-on-olive font-label text-label-sm" data-design-text-token="label-sm">موظف</span>
+                  </div>
+                  <span dir="ltr" class="font-body text-body-sm text-on-surface-muted text-right" data-design-text-token="body-sm">ahmed@example.com</span>
+                </div>
+              </div>
+              <button type="button" disabled class="rounded border border-border bg-surface-placeholder text-on-surface-muted px-md py-xs font-label text-label-sm cursor-not-allowed" data-design-text-token="label-sm">إضافة كموظف</button>
+            </div>
+
+            <div class="px-md py-sm flex items-center justify-between gap-md">
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">نادية كمال</span>
+                <span dir="ltr" class="font-body text-body-sm text-on-surface-muted text-right" data-design-text-token="body-sm">nadia@example.com</span>
+              </div>
+              <button type="button" class="rounded bg-primary text-on-primary px-md py-xs font-label text-label-sm hover:bg-primary-hover transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">إضافة كموظف</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Current Staff Table -->
+        <section aria-label="الموظفين الحاليين" class="bg-surface-card border border-border rounded overflow-hidden">
+          <div class="px-md py-sm border-b border-border">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">الموظفين الحاليين</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-surface">
+                  <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">الاسم</th>
+                  <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">البريد الإلكتروني</th>
+                  <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">الدور</th>
+                  <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">الحالة</th>
+                  <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border font-body text-body-md text-on-surface">
+                <!-- Admin's own row: no actions -->
+                <tr>
+                  <td class="px-md py-sm font-label text-label-md" data-design-text-token="label-md">سارة محمود</td>
+                  <td dir="ltr" class="px-md py-sm text-right text-on-surface-muted" data-design-text-token="body-md">sara@example.com</td>
+                  <td class="px-md py-sm" data-design-text-token="body-md">مدير</td>
+                  <td class="px-md py-sm">
+                    <span class="inline-block px-sm py-xs rounded-sm bg-olive text-on-olive font-label text-label-sm" data-design-text-token="label-sm">مفعّل</span>
+                  </td>
+                  <td class="px-md py-sm font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm"></td>
+                </tr>
+
+                <tr>
+                  <td class="px-md py-sm font-label text-label-md" data-design-text-token="label-md">أحمد سامي</td>
+                  <td dir="ltr" class="px-md py-sm text-right text-on-surface-muted" data-design-text-token="body-md">ahmed@example.com</td>
+                  <td class="px-md py-sm" data-design-text-token="body-md">كاشير/طلبات</td>
+                  <td class="px-md py-sm">
+                    <span class="inline-block px-sm py-xs rounded-sm bg-olive text-on-olive font-label text-label-sm" data-design-text-token="label-sm">مفعّل</span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <div class="flex items-center gap-md">
+                      <button type="button" class="font-label text-label-sm text-primary hover:text-primary-hover" data-design-text-token="label-sm">تعديل</button>
+                      <button type="button" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface" data-design-text-token="body-sm">تعطيل</button>
+                      <button type="button" class="font-body text-body-sm text-status-cancelled-text" data-design-text-token="body-sm">حذف</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="px-md py-sm font-label text-label-md" data-design-text-token="label-md">كريم عادل</td>
+                  <td dir="ltr" class="px-md py-sm text-right text-on-surface-muted" data-design-text-token="body-md">karim@example.com</td>
+                  <td class="px-md py-sm" data-design-text-token="body-md">إدارة منتجات</td>
+                  <td class="px-md py-sm">
+                    <span class="inline-block px-sm py-xs rounded-sm bg-surface-placeholder text-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">معطّل</span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <div class="flex items-center gap-md">
+                      <button type="button" class="font-label text-label-sm text-primary hover:text-primary-hover" data-design-text-token="label-sm">تعديل</button>
+                      <button type="button" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface" data-design-text-token="body-sm">تفعيل</button>
+                      <button type="button" class="font-body text-body-sm text-status-cancelled-text" data-design-text-token="body-sm">حذف</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

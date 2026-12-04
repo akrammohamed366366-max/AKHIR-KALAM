@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بازار سوايا — لوحة التحكم: نظرة عامة</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f53efa0fe51b5f61===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4522E',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#94411F',
+        'surface': '#FAF7F2',
+        'surface-card': '#FFFFFF',
+        'surface-placeholder': '#EFE8DE',
+        'border': '#E8DFD3',
+        'on-surface': '#2A2420',
+        'on-surface-muted': '#6B5F55',
+        'olive': '#4F6B4A',
+        'on-olive': '#FFFFFF',
+        'featured': '#D4A64A',
+        'on-featured': '#2A2420',
+        'footer': '#2A2420',
+        'on-footer': '#FAF7F2',
+        'on-footer-muted': '#C8C6C2',
+        'status-new-bg': '#E8F1FA',
+        'status-new-text': '#1E4E8C',
+        'status-confirmed-bg': '#FDF3DC',
+        'status-confirmed-text': '#7A5200',
+        'status-shipped-bg': '#E6ECF5',
+        'status-shipped-text': '#1B365D',
+        'status-delivered-bg': '#E6F4EA',
+        'status-delivered-text': '#1E5E32',
+        'status-cancelled-bg': '#FCEAEA',
+        'status-cancelled-text': '#9E2A2B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Tajawal"', 'sans-serif'],
+        'title': ['"Tajawal"', 'sans-serif'],
+        'body': ['"Tajawal"', 'sans-serif'],
+        'label': ['"Tajawal"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface overflow-x-hidden">
+    <!-- Right Sidebar (RTL, 240px) -->
+    <aside class="w-[240px] shrink-0 bg-footer text-on-footer min-h-screen flex flex-col justify-between border-l border-border">
+      <div class="flex flex-col">
+        <div class="px-md py-lg border-b border-on-surface-muted">
+          <a href="#" class="font-headline text-headline-md text-on-footer" data-design-text-token="headline-md">بازار سوايا</a>
+        </div>
+        <nav aria-label="قائمة الإدارة" class="p-sm flex flex-col gap-xs">
+          <a href="#" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-on-surface-muted text-surface-card font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">نظرة عامة</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="body-md">الطلبات</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">add_shopping_cart</span>
+            <span data-design-text-token="body-md">طلب يدوي</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="body-md">المنتجات</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">group</span>
+            <span data-design-text-token="body-md">الموظفين</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-md">الإعدادات</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-sm border-t border-on-surface-muted flex flex-col gap-xs">
+        <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">storefront</span>
+          <span data-design-text-token="body-md">عرض المتجر</span>
+        </a>
+        <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="body-md">تسجيل الخروج</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="bg-surface-card border-b border-border px-lg py-md flex items-center justify-between gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">نظرة عامة</h1>
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">person</span>
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">سارة محمود</span>
+        </div>
+      </header>
+
+      <!-- Overview Content -->
+      <main class="p-lg flex flex-col gap-lg">
+        <!-- 4 Plain Bordered Metric Boxes -->
+        <section aria-label="ملخص المبيعات" class="grid grid-cols-4 gap-md items-stretch">
+          <div class="bg-surface-card border border-border rounded p-md flex flex-col gap-xs justify-between h-full">
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">مبيعات اليوم</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">1,450 ج.م</span>
+          </div>
+          <div class="bg-surface-card border border-border rounded p-md flex flex-col gap-xs justify-between h-full">
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">مبيعات آخر 7 أيام</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">8,920 ج.م</span>
+          </div>
+          <div class="bg-surface-card border border-border rounded p-md flex flex-col gap-xs justify-between h-full">
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">عدد الطلبات</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">34</span>
+          </div>
+          <div class="bg-surface-card border border-border rounded p-md flex flex-col gap-xs justify-between h-full">
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">متوسط قيمة الطلب</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">262 ج.م</span>
+          </div>
+        </section>
+
+        <!-- Flat Single-Color Bar Chart (Last 7 Days) -->
+        <section aria-label="مبيعات آخر 7 أيام" class="bg-surface-card border border-border rounded p-md flex flex-col gap-md">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">مبيعات آخر 7 أيام</h2>
+          <div class="flex gap-md items-stretch">
+            <!-- Y-Axis Labels -->
+            <div class="flex flex-col justify-between items-end pb-lg text-on-surface-muted font-body text-body-sm tabular-nums select-none">
+              <span data-design-text-token="body-sm">2,000</span>
+              <span data-design-text-token="body-sm">1,500</span>
+              <span data-design-text-token="body-sm">1,000</span>
+              <span data-design-text-token="body-sm">500</span>
+              <span data-design-text-token="body-sm">0</span>
+            </div>
+            <!-- Chart Grid & Bars -->
+            <div class="flex-1 min-w-0 flex flex-col">
+              <div class="relative h-[200px] border-b border-border flex items-end justify-around gap-md px-sm">
+                <!-- Horizontal Reference Lines -->
+                <div class="absolute inset-x-0 top-0 border-t border-border pointer-events-none"></div>
+                <div class="absolute inset-x-0 top-1/4 border-t border-border pointer-events-none"></div>
+                <div class="absolute inset-x-0 top-2/4 border-t border-border pointer-events-none"></div>
+                <div class="absolute inset-x-0 top-3/4 border-t border-border pointer-events-none"></div>
+
+                <!-- 7 Solid Primary Bars -->
+                <div class="relative z-10 flex-1 max-w-[48px] h-full flex flex-col justify-end items-center">
+                  <div class="w-full bg-primary rounded-t-sm" style="height: 48%;" title="960 ج.م"></div>
+                </div>
+                <div class="relative z-10 flex-1 max-w-[48px] h-full flex flex-col justify-end items-center">
+                  <div class="w-full bg-primary rounded-t-sm" style="height: 62%;" title="1,240 ج.م"></div>
+                </div>
+                <div class="relative z-10 flex-1 max-w-[48px] h-full flex flex-col justify-end items-center">
+                  <div class="w-full bg-primary rounded-t-sm" style="height: 41%;" title="820 ج.م"></div>
+                </div>
+                <div class="relative z-10 flex-1 max-w-[48px] h-full flex flex-col justify-end items-center">
+                  <div class="w-full bg-primary rounded-t-sm" style="height: 79%;" title="1,580 ج.م"></div>
+                </div>
+                <div class="relative z-10 flex-1 max-w-[48px] h-full flex flex-col justify-end items-center">
+                  <div class="w-full bg-primary rounded-t-sm" style="height: 55%;" title="1,100 ج.م"></div>
+                </div>
+                <div class="relative z-10 flex-1 max-w-[48px] h-full flex flex-col justify-end items-center">
+                  <div class="w-full bg-primary rounded-t-sm" style="height: 88%;" title="1,770 ج.م"></div>
+                </div>
+                <div class="relative z-10 flex-1 max-w-[48px] h-full flex flex-col justify-end items-center">
+                  <div class="w-full bg-primary rounded-t-sm" style="height: 72%;" title="1,450 ج.م"></div>
+                </div>
+              </div>
+              <!-- X-Axis Day Labels -->
+              <div class="flex justify-around gap-md px-sm pt-sm text-center font-body text-body-sm text-on-surface-muted">
+                <span class="flex-1" data-design-text-token="body-sm">السبت</span>
+                <span class="flex-1" data-design-text-token="body-sm">الأحد</span>
+                <span class="flex-1" data-design-text-token="body-sm">الإثنين</span>
+                <span class="flex-1" data-design-text-token="body-sm">الثلاثاء</span>
+                <span class="flex-1" data-design-text-token="body-sm">الأربعاء</span>
+                <span class="flex-1" data-design-text-token="body-sm">الخميس</span>
+                <span class="flex-1" data-design-text-token="body-sm">الجمعة</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Tables Grid -->
+        <div class="grid grid-cols-12 gap-md items-start">
+          <!-- Most Sold Products Table -->
+          <section aria-label="أكثر المنتجات مبيعًا" class="col-span-5 bg-surface-card border border-border rounded overflow-hidden">
+            <div class="px-md py-sm border-b border-border">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">أكثر المنتجات مبيعًا</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="border-b border-border bg-surface">
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">المنتج</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">الكمية</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">الإجمالي</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border font-body text-body-md text-on-surface">
+                  <tr>
+                    <td class="px-md py-sm" data-design-text-token="body-md">منتج تجريبي 1</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">14</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">3,500 ج.م</td>
+                  </tr>
+                  <tr>
+                    <td class="px-md py-sm" data-design-text-token="body-md">منتج تجريبي 2</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">9</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">2,250 ج.م</td>
+                  </tr>
+                  <tr>
+                    <td class="px-md py-sm" data-design-text-token="body-md">منتج تجريبي 3</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">7</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">1,400 ج.م</td>
+                  </tr>
+                  <tr>
+                    <td class="px-md py-sm" data-design-text-token="body-md">منتج تجريبي 4</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">5</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">950 ج.م</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Latest Orders Table -->
+          <section aria-label="آخر الطلبات" class="col-span-7 bg-surface-card border border-border rounded overflow-hidden">
+            <div class="px-md py-sm border-b border-border flex items-center justify-between">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">آخر الطلبات</h2>
+              <a href="#" class="font-label text-label-sm text-primary hover:text-primary-hover" data-design-text-token="label-sm">عرض الكل</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="border-b border-border bg-surface">
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">الطلب</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">العميل</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">الإجمالي</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">الحالة</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">الوقت</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border font-body text-body-md text-on-surface">
+                  <tr>
+                    <td class="px-md py-sm font-label text-label-md tabular-nums" data-design-text-token="label-md">#1048</td>
+                    <td class="px-md py-sm" data-design-text-token="body-md">أحمد علي</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">450 ج.م</td>
+                    <td class="px-md py-sm">
+                      <span class="inline-block px-sm py-xs rounded-sm bg-status-new-bg text-status-new-text font-label text-label-sm" data-design-text-token="label-sm">جديد</span>
+                    </td>
+                    <td class="px-md py-sm text-on-surface-muted font-body text-body-sm" data-design-text-token="body-sm">منذ 15 دقيقة</td>
+                  </tr>
+                  <tr>
+                    <td class="px-md py-sm font-label text-label-md tabular-nums" data-design-text-token="label-md">#1047</td>
+                    <td class="px-md py-sm" data-design-text-token="body-md">منى حسن</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">280 ج.م</td>
+                    <td class="px-md py-sm">
+                      <span class="inline-block px-sm py-xs rounded-sm bg-status-confirmed-bg text-status-confirmed-text font-label text-label-sm" data-design-text-token="label-sm">تم التأكيد</span>
+                    </td>
+                    <td class="px-md py-sm text-on-surface-muted font-body text-body-sm" data-design-text-token="body-sm">منذ ساعة</td>
+                  </tr>
+                  <tr>
+                    <td class="px-md py-sm font-label text-label-md tabular-nums" data-design-text-token="label-md">#1046</td>
+                    <td class="px-md py-sm" data-design-text-token="body-md">يوسف إبراهيم</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">620 ج.م</td>
+                    <td class="px-md py-sm">
+                      <span class="inline-block px-sm py-xs rounded-sm bg-status-shipped-bg text-status-shipped-text font-label text-label-sm" data-design-text-token="label-sm">تم الشحن</span>
+                    </td>
+                    <td class="px-md py-sm text-on-surface-muted font-body text-body-sm" data-design-text-token="body-sm">منذ 3 ساعات</td>
+                  </tr>
+                  <tr>
+                    <td class="px-md py-sm font-label text-label-md tabular-nums" data-design-text-token="label-md">#1045</td>
+                    <td class="px-md py-sm" data-design-text-token="body-md">نورا سعيد</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">190 ج.م</td>
+                    <td class="px-md py-sm">
+                      <span class="inline-block px-sm py-xs rounded-sm bg-status-delivered-bg text-status-delivered-text font-label text-label-sm" data-design-text-token="label-sm">تم التسليم</span>
+                    </td>
+                    <td class="px-md py-sm text-on-surface-muted font-body text-body-sm" data-design-text-token="body-sm">أمس</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

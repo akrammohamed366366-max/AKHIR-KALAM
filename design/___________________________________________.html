@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بازار سوايا — لوحة التحكم: المنتجات والفئات</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f53efa0fe51b5f61===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4522E',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#94411F',
+        'surface': '#FAF7F2',
+        'surface-card': '#FFFFFF',
+        'surface-placeholder': '#EFE8DE',
+        'border': '#E8DFD3',
+        'on-surface': '#2A2420',
+        'on-surface-muted': '#6B5F55',
+        'olive': '#4F6B4A',
+        'on-olive': '#FFFFFF',
+        'featured': '#D4A64A',
+        'on-featured': '#2A2420',
+        'footer': '#2A2420',
+        'on-footer': '#FAF7F2',
+        'on-footer-muted': '#C8C6C2',
+        'status-new-bg': '#E8F1FA',
+        'status-new-text': '#1E4E8C',
+        'status-confirmed-bg': '#FDF3DC',
+        'status-confirmed-text': '#7A5200',
+        'status-shipped-bg': '#E6ECF5',
+        'status-shipped-text': '#1B365D',
+        'status-delivered-bg': '#E6F4EA',
+        'status-delivered-text': '#1E5E32',
+        'status-cancelled-bg': '#FCEAEA',
+        'status-cancelled-text': '#9E2A2B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Tajawal"', 'sans-serif'],
+        'title': ['"Tajawal"', 'sans-serif'],
+        'body': ['"Tajawal"', 'sans-serif'],
+        'label': ['"Tajawal"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface overflow-x-hidden">
+    <!-- Right Sidebar (RTL, 240px) -->
+    <aside class="w-[240px] shrink-0 bg-footer text-on-footer min-h-screen flex flex-col justify-between border-l border-border">
+      <div class="flex flex-col">
+        <div class="px-md py-lg border-b border-on-surface-muted">
+          <a href="#" class="font-headline text-headline-md text-on-footer" data-design-text-token="headline-md">بازار سوايا</a>
+        </div>
+        <nav aria-label="قائمة الإدارة" class="p-sm flex flex-col gap-xs">
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md">نظرة عامة</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="body-md">الطلبات</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">add_shopping_cart</span>
+            <span data-design-text-token="body-md">طلب يدوي</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-on-surface-muted text-surface-card font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-md">المنتجات</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">group</span>
+            <span data-design-text-token="body-md">الموظفين</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-md">الإعدادات</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-sm border-t border-on-surface-muted flex flex-col gap-xs">
+        <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">storefront</span>
+          <span data-design-text-token="body-md">عرض المتجر</span>
+        </a>
+        <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="body-md">تسجيل الخروج</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="bg-surface-card border-b border-border px-lg py-md flex items-center justify-between gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">المنتجات</h1>
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">person</span>
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">سارة محمود</span>
+        </div>
+      </header>
+
+      <!-- Catalog Content -->
+      <main class="p-lg flex flex-col gap-md">
+        <!-- Two Tabs: المنتجات / الفئات -->
+        <div class="flex items-center gap-md border-b border-border" role="tablist" aria-label="إدارة الكتالوج">
+          <button id="tab-products" type="button" role="tab" aria-selected="true" aria-controls="panel-products" class="px-md py-sm font-label text-label-md text-on-surface border-b-2 border-primary">
+            <span data-design-text-token="label-md">المنتجات</span>
+          </button>
+          <button id="tab-categories" type="button" role="tab" aria-selected="false" aria-controls="panel-categories" class="px-md py-sm font-body text-body-md text-on-surface-muted border-b-2 border-transparent hover:text-on-surface">
+            <span data-design-text-token="body-md">الفئات</span>
+          </button>
+        </div>
+
+        <!-- Products Tab Panel -->
+        <section id="panel-products" role="tabpanel" aria-labelledby="tab-products" class="flex flex-col gap-md">
+          <!-- Search + Primary Add Button -->
+          <div class="flex items-center justify-between gap-md">
+            <div class="relative flex items-center w-full max-w-[360px]">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute right-sm pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" placeholder="ابحث عن منتج..." class="w-full rounded-sm border border-border bg-surface-card text-on-surface pr-xl pl-sm py-sm font-body text-body-md focus:border-primary focus:ring-0">
+            </div>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded bg-primary text-on-primary px-md py-sm font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change ease-state-change shrink-0">
+              <span data-design-text-token="label-md">إضافة منتج</span>
+            </button>
+          </div>
+
+          <!-- Products Table -->
+          <div class="bg-surface-card border border-border rounded overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="border-b border-border bg-surface">
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">الصورة</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">الاسم</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">الفئة</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">السعر</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">المخزون</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">ظاهر</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">مميز</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">إجراء</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border font-body text-body-md text-on-surface">
+                  <tr>
+                    <td class="px-md py-sm">
+                      <div class="w-10 h-10 rounded-sm bg-surface-placeholder border border-border flex items-center justify-center">
+                        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">صورة</span>
+                      </div>
+                    </td>
+                    <td class="px-md py-sm font-label text-label-md" data-design-text-token="label-md">منتج تجريبي 1</td>
+                    <td class="px-md py-sm text-on-surface-muted" data-design-text-token="body-md">ملابس</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">250 – 320 ج.م</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">24</td>
+                    <td class="px-md py-sm">
+                      <button type="button" role="switch" aria-checked="true" aria-label="ظاهر" class="w-10 h-5 rounded bg-primary relative inline-flex items-center px-xs">
+                        <span class="w-3.5 h-3.5 rounded-sm bg-surface-card mr-auto"></span>
+                      </button>
+                    </td>
+                    <td class="px-md py-sm">
+                      <button type="button" role="switch" aria-checked="true" aria-label="مميز" class="w-10 h-5 rounded bg-featured relative inline-flex items-center px-xs">
+                        <span class="w-3.5 h-3.5 rounded-sm bg-surface-card mr-auto"></span>
+                      </button>
+                    </td>
+                    <td class="px-md py-sm">
+                      <button type="button" class="rounded border border-border bg-surface-card text-on-surface px-sm py-xs font-label text-label-sm hover:border-on-surface" data-design-text-token="label-sm">تعديل</button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="px-md py-sm">
+                      <div class="w-10 h-10 rounded-sm bg-surface-placeholder border border-border flex items-center justify-center">
+                        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">صورة</span>
+                      </div>
+                    </td>
+                    <td class="px-md py-sm font-label text-label-md" data-design-text-token="label-md">منتج تجريبي 2</td>
+                    <td class="px-md py-sm text-on-surface-muted" data-design-text-token="body-md">إكسسوارات</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">180 ج.م</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">12</td>
+                    <td class="px-md py-sm">
+                      <button type="button" role="switch" aria-checked="true" aria-label="ظاهر" class="w-10 h-5 rounded bg-primary relative inline-flex items-center px-xs">
+                        <span class="w-3.5 h-3.5 rounded-sm bg-surface-card mr-auto"></span>
+                      </button>
+                    </td>
+                    <td class="px-md py-sm">
+                      <button type="button" role="switch" aria-checked="false" aria-label="مميز" class="w-10 h-5 rounded bg-border relative inline-flex items-center px-xs">
+                        <span class="w-3.5 h-3.5 rounded-sm bg-surface-card ml-auto"></span>
+                      </button>
+                    </td>
+                    <td class="px-md py-sm">
+                      <button type="button" class="rounded border border-border bg-surface-card text-on-surface px-sm py-xs font-label text-label-sm hover:border-on-surface" data-design-text-token="label-sm">تعديل</button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="px-md py-sm">
+                      <div class="w-10 h-10 rounded-sm bg-surface-placeholder border border-border flex items-center justify-center">
+                        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">صورة</span>
+                      </div>
+                    </td>
+                    <td class="px-md py-sm font-label text-label-md" data-design-text-token="label-md">منتج تجريبي 3</td>
+                    <td class="px-md py-sm text-on-surface-muted" data-design-text-token="body-md">مشغولات يدوية</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">340 ج.م</td>
+                    <td class="px-md py-sm tabular-nums text-status-cancelled-text" data-design-text-token="body-md">0</td>
+                    <td class="px-md py-sm">
+                      <button type="button" role="switch" aria-checked="false" aria-label="ظاهر" class="w-10 h-5 rounded bg-border relative inline-flex items-center px-xs">
+                        <span class="w-3.5 h-3.5 rounded-sm bg-surface-card ml-auto"></span>
+                      </button>
+                    </td>
+                    <td class="px-md py-sm">
+                      <button type="button" role="switch" aria-checked="false" aria-label="مميز" class="w-10 h-5 rounded bg-border relative inline-flex items-center px-xs">
+                        <span class="w-3.5 h-3.5 rounded-sm bg-surface-card ml-auto"></span>
+                      </button>
+                    </td>
+                    <td class="px-md py-sm">
+                      <button type="button" class="rounded border border-border bg-surface-card text-on-surface px-sm py-xs font-label text-label-sm hover:border-on-surface" data-design-text-token="label-sm">تعديل</button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="px-md py-sm">
+                      <div class="w-10 h-10 rounded-sm bg-surface-placeholder border border-border flex items-center justify-center">
+                        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">صورة</span>
+                      </div>
+                    </td>
+                    <td class="px-md py-sm font-label text-label-md" data-design-text-token="label-md">منتج تجريبي 4</td>
+                    <td class="px-md py-sm text-on-surface-muted" data-design-text-token="body-md">ملابس</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">290 – 350 ج.م</td>
+                    <td class="px-md py-sm tabular-nums" data-design-text-token="body-md">8</td>
+                    <td class="px-md py-sm">
+                      <button type="button" role="switch" aria-checked="true" aria-label="ظاهر" class="w-10 h-5 rounded bg-primary relative inline-flex items-center px-xs">
+                        <span class="w-3.5 h-3.5 rounded-sm bg-surface-card mr-auto"></span>
+                      </button>
+                    </td>
+                    <td class="px-md py-sm">
+                      <button type="button" role="switch" aria-checked="false" aria-label="مميز" class="w-10 h-5 rounded bg-border relative inline-flex items-center px-xs">
+                        <span class="w-3.5 h-3.5 rounded-sm bg-surface-card ml-auto"></span>
+                      </button>
+                    </td>
+                    <td class="px-md py-sm">
+                      <button type="button" class="rounded border border-border bg-surface-card text-on-surface px-sm py-xs font-label text-label-sm hover:border-on-surface" data-design-text-token="label-sm">تعديل</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Categories Tab Panel (Hidden by default; toggled via tab) -->
+        <section id="panel-categories" role="tabpanel" aria-labelledby="tab-categories" class="hidden flex flex-col gap-md">
+          <!-- Inline Add Category Form -->
+          <form class="bg-surface-card border border-border rounded p-md flex items-center gap-md">
+            <label for="new-category-name" class="sr-only">اسم الفئة</label>
+            <input id="new-category-name" type="text" placeholder="اسم الفئة الجديدة" class="flex-1 max-w-[360px] rounded-sm border border-border bg-surface text-on-surface px-sm py-sm font-body text-body-md focus:border-primary focus:ring-0">
+            <button type="submit" class="rounded bg-primary text-on-primary px-md py-sm font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">إضافة فئة</button>
+          </form>
+
+          <!-- Categories List -->
+          <div class="bg-surface-card border border-border rounded overflow-hidden">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-surface">
+                  <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">الاسم</th>
+                  <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">الترتيب</th>
+                  <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">نشط</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border font-body text-body-md text-on-surface">
+                <tr>
+                  <td class="px-md py-sm font-label text-label-md" data-design-text-token="label-md">ملابس</td>
+                  <td class="px-md py-sm">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" aria-label="تحريك لأعلى" class="p-xs rounded-sm border border-border bg-surface text-on-surface-muted hover:text-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+                      </button>
+                      <button type="button" aria-label="تحريك لأسفل" class="p-xs rounded-sm border border-border bg-surface text-on-surface-muted hover:text-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_downward</span>
+                      </button>
+                    </div>
+                  </td>
+                  <td class="px-md py-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="نشط" class="w-10 h-5 rounded bg-primary relative inline-flex items-center px-xs">
+                      <span class="w-3.5 h-3.5 rounded-sm bg-surface-card mr-auto"></span>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-label text-label-md" data-design-text-token="label-md">مشغولات يدوية</td>
+                  <td class="px-md py-sm">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" aria-label="تحريك لأعلى" class="p-xs rounded-sm border border-border bg-surface text-on-surface-muted hover:text-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+                      </button>
+                      <button type="button" aria-label="تحريك لأسفل" class="p-xs rounded-sm border border-border bg-surface text-on-surface-muted hover:text-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_downward</span>
+                      </button>
+                    </div>
+                  </td>
+                  <td class="px-md py-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="نشط" class="w-10 h-5 rounded bg-primary relative inline-flex items-center px-xs">
+                      <span class="w-3.5 h-3.5 rounded-sm bg-surface-card mr-auto"></span>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-label text-label-md" data-design-text-token="label-md">إكسسوارات</td>
+                  <td class="px-md py-sm">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" aria-label="تحريك لأعلى" class="p-xs rounded-sm border border-border bg-surface text-on-surface-muted hover:text-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+                      </button>
+                      <button type="button" aria-label="تحريك لأسفل" class="p-xs rounded-sm border border-border bg-surface text-on-surface-muted hover:text-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_downward</span>
+                      </button>
+                    </div>
+                  </td>
+                  <td class="px-md py-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="نشط" class="w-10 h-5 rounded bg-primary relative inline-flex items-center px-xs">
+                      <span class="w-3.5 h-3.5 rounded-sm bg-surface-card mr-auto"></span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabProducts = document.getElementById('tab-products');
+      var tabCategories = document.getElementById('tab-categories');
+      var panelProducts = document.getElementById('panel-products');
+      var panelCategories = document.getElementById('panel-categories');
+
+      function showTab(tab) {
+        var isProducts = tab === 'products';
+        tabProducts.setAttribute('aria-selected', String(isProducts));
+        tabCategories.setAttribute('aria-selected', String(!isProducts));
+
+        tabProducts.className = isProducts
+          ? 'px-md py-sm font-label text-label-md text-on-surface border-b-2 border-primary'
+          : 'px-md py-sm font-body text-body-md text-on-surface-muted border-b-2 border-transparent hover:text-on-surface';
+
+        tabCategories.className = !isProducts
+          ? 'px-md py-sm font-label text-label-md text-on-surface border-b-2 border-primary'
+          : 'px-md py-sm font-body text-body-md text-on-surface-muted border-b-2 border-transparent hover:text-on-surface';
+
+        panelProducts.classList.toggle('hidden', !isProducts);
+        panelCategories.classList.toggle('hidden', isProducts);
+      }
+
+      tabProducts.addEventListener('click', function () { showTab('products'); });
+      tabCategories.addEventListener('click', function () { showTab('categories'); });
+    })();
+  </script>
+
+
+</body></html>

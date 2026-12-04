@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بازار سوايا — لوحة التحكم: الطلبات</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f53efa0fe51b5f61===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4522E',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#94411F',
+        'surface': '#FAF7F2',
+        'surface-card': '#FFFFFF',
+        'surface-placeholder': '#EFE8DE',
+        'border': '#E8DFD3',
+        'on-surface': '#2A2420',
+        'on-surface-muted': '#6B5F55',
+        'olive': '#4F6B4A',
+        'on-olive': '#FFFFFF',
+        'featured': '#D4A64A',
+        'on-featured': '#2A2420',
+        'footer': '#2A2420',
+        'on-footer': '#FAF7F2',
+        'on-footer-muted': '#C8C6C2',
+        'status-new-bg': '#E8F1FA',
+        'status-new-text': '#1E4E8C',
+        'status-confirmed-bg': '#FDF3DC',
+        'status-confirmed-text': '#7A5200',
+        'status-shipped-bg': '#E6ECF5',
+        'status-shipped-text': '#1B365D',
+        'status-delivered-bg': '#E6F4EA',
+        'status-delivered-text': '#1E5E32',
+        'status-cancelled-bg': '#FCEAEA',
+        'status-cancelled-text': '#9E2A2B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Tajawal"', 'sans-serif'],
+        'title': ['"Tajawal"', 'sans-serif'],
+        'body': ['"Tajawal"', 'sans-serif'],
+        'label': ['"Tajawal"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface overflow-x-hidden">
+    <!-- Right Sidebar (RTL, 240px) -->
+    <aside class="w-[240px] shrink-0 bg-footer text-on-footer min-h-screen flex flex-col justify-between border-l border-border">
+      <div class="flex flex-col">
+        <div class="px-md py-lg border-b border-on-surface-muted">
+          <a href="#" class="font-headline text-headline-md text-on-footer" data-design-text-token="headline-md">بازار سوايا</a>
+        </div>
+        <nav aria-label="قائمة الإدارة" class="p-sm flex flex-col gap-xs">
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md">نظرة عامة</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-on-surface-muted text-surface-card font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-md">الطلبات</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">add_shopping_cart</span>
+            <span data-design-text-token="body-md">طلب يدوي</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="body-md">المنتجات</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">group</span>
+            <span data-design-text-token="body-md">الموظفين</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-md">الإعدادات</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-sm border-t border-on-surface-muted flex flex-col gap-xs">
+        <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">storefront</span>
+          <span data-design-text-token="body-md">عرض المتجر</span>
+        </a>
+        <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-on-footer-muted hover:bg-on-surface-muted hover:text-on-footer font-body text-body-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="body-md">تسجيل الخروج</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
+      <!-- Top Bar -->
+      <header class="bg-surface-card border-b border-border px-lg py-md flex items-center justify-between gap-md shrink-0">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">الطلبات</h1>
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">person</span>
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">سارة محمود</span>
+        </div>
+      </header>
+
+      <!-- Kanban Board Container (scrolls horizontally inside its own container) -->
+      <main class="flex-1 min-w-0 p-lg overflow-hidden flex flex-col">
+        <div class="flex-1 min-w-0 overflow-x-auto pb-md">
+          <div class="flex gap-md items-start min-w-max">
+            <!-- Column 1: جديد -->
+            <section aria-label="جديد" class="min-w-[280px] w-[280px] shrink-0 bg-surface-card border border-border rounded p-sm flex flex-col gap-sm">
+              <div class="flex items-center justify-between px-xs py-xs border-b border-border">
+                <span class="inline-block px-sm py-xs rounded-sm bg-status-new-bg text-status-new-text font-label text-label-sm" data-design-text-token="label-sm">جديد</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">2</span>
+              </div>
+
+              <!-- Card 1 -->
+              <article data-open-drawer="true" class="bg-surface border border-border rounded p-sm flex flex-col gap-sm cursor-pointer hover:border-on-surface transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">#1048</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">من 15 دقيقة</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">أحمد علي</span>
+                  <div class="flex items-center justify-between text-on-surface-muted font-body text-body-sm">
+                    <span data-design-text-token="body-sm">2 منتج • كاش</span>
+                    <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">450 ج.م</span>
+                  </div>
+                </div>
+                <button type="button" class="w-full rounded bg-primary text-on-primary px-sm py-xs font-label text-label-sm hover:bg-primary-hover transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">تأكيد</button>
+              </article>
+
+              <!-- Card 2 -->
+              <article data-open-drawer="true" class="bg-surface border border-border rounded p-sm flex flex-col gap-sm cursor-pointer hover:border-on-surface transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">#1047</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">من 35 دقيقة</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">سلمى طارق</span>
+                  <div class="flex items-center justify-between text-on-surface-muted font-body text-body-sm">
+                    <span data-design-text-token="body-sm">1 منتج • كاش</span>
+                    <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">250 ج.م</span>
+                  </div>
+                </div>
+                <button type="button" class="w-full rounded bg-primary text-on-primary px-sm py-xs font-label text-label-sm hover:bg-primary-hover transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">تأكيد</button>
+              </article>
+            </section>
+
+            <!-- Column 2: تم التأكيد -->
+            <section aria-label="تم التأكيد" class="min-w-[280px] w-[280px] shrink-0 bg-surface-card border border-border rounded p-sm flex flex-col gap-sm">
+              <div class="flex items-center justify-between px-xs py-xs border-b border-border">
+                <span class="inline-block px-sm py-xs rounded-sm bg-status-confirmed-bg text-status-confirmed-text font-label text-label-sm" data-design-text-token="label-sm">تم التأكيد</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">2</span>
+              </div>
+
+              <article data-open-drawer="true" class="bg-surface border border-border rounded p-sm flex flex-col gap-sm cursor-pointer hover:border-on-surface transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">#1046</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">من ساعة</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">منى حسن</span>
+                  <div class="flex items-center justify-between text-on-surface-muted font-body text-body-sm">
+                    <span data-design-text-token="body-sm">1 منتج • كاش</span>
+                    <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">280 ج.م</span>
+                  </div>
+                </div>
+                <button type="button" class="w-full rounded bg-primary text-on-primary px-sm py-xs font-label text-label-sm hover:bg-primary-hover transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">تجهيز</button>
+              </article>
+
+              <article data-open-drawer="true" class="bg-surface border border-border rounded p-sm flex flex-col gap-sm cursor-pointer hover:border-on-surface transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">#1045</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">من ساعتين</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">رامي نبيل</span>
+                  <div class="flex items-center justify-between text-on-surface-muted font-body text-body-sm">
+                    <span data-design-text-token="body-sm">3 منتج • كاش</span>
+                    <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">740 ج.م</span>
+                  </div>
+                </div>
+                <button type="button" class="w-full rounded bg-primary text-on-primary px-sm py-xs font-label text-label-sm hover:bg-primary-hover transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">تجهيز</button>
+              </article>
+            </section>
+
+            <!-- Column 3: تم التجهيز -->
+            <section aria-label="تم التجهيز" class="min-w-[280px] w-[280px] shrink-0 bg-surface-card border border-border rounded p-sm flex flex-col gap-sm">
+              <div class="flex items-center justify-between px-xs py-xs border-b border-border">
+                <span class="inline-block px-sm py-xs rounded-sm bg-olive text-on-olive font-label text-label-sm" data-design-text-token="label-sm">تم التجهيز</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">1</span>
+              </div>
+
+              <article data-open-drawer="true" class="bg-surface border border-border rounded p-sm flex flex-col gap-sm cursor-pointer hover:border-on-surface transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">#1044</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">من 3 ساعات</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">هدى فؤاد</span>
+                  <div class="flex items-center justify-between text-on-surface-muted font-body text-body-sm">
+                    <span data-design-text-token="body-sm">2 منتج • كاش</span>
+                    <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">510 ج.م</span>
+                  </div>
+                </div>
+                <button type="button" class="w-full rounded bg-primary text-on-primary px-sm py-xs font-label text-label-sm hover:bg-primary-hover transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">شحن</button>
+              </article>
+            </section>
+
+            <!-- Column 4: تم الشحن -->
+            <section aria-label="تم الشحن" class="min-w-[280px] w-[280px] shrink-0 bg-surface-card border border-border rounded p-sm flex flex-col gap-sm">
+              <div class="flex items-center justify-between px-xs py-xs border-b border-border">
+                <span class="inline-block px-sm py-xs rounded-sm bg-status-shipped-bg text-status-shipped-text font-label text-label-sm" data-design-text-token="label-sm">تم الشحن</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">1</span>
+              </div>
+
+              <article data-open-drawer="true" class="bg-surface border border-border rounded p-sm flex flex-col gap-sm cursor-pointer hover:border-on-surface transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">#1043</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">من 5 ساعات</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">يوسف إبراهيم</span>
+                  <div class="flex items-center justify-between text-on-surface-muted font-body text-body-sm">
+                    <span data-design-text-token="body-sm">2 منتج • كاش</span>
+                    <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">620 ج.م</span>
+                  </div>
+                </div>
+                <button type="button" class="w-full rounded bg-primary text-on-primary px-sm py-xs font-label text-label-sm hover:bg-primary-hover transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">تم التسليم</button>
+              </article>
+            </section>
+
+            <!-- Column 5: تم التسليم -->
+            <section aria-label="تم التسليم" class="min-w-[280px] w-[280px] shrink-0 bg-surface-card border border-border rounded p-sm flex flex-col gap-sm">
+              <div class="flex items-center justify-between px-xs py-xs border-b border-border">
+                <span class="inline-block px-sm py-xs rounded-sm bg-status-delivered-bg text-status-delivered-text font-label text-label-sm" data-design-text-token="label-sm">تم التسليم</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">1</span>
+              </div>
+
+              <article data-open-drawer="true" class="bg-surface border border-border rounded p-sm flex flex-col gap-sm cursor-pointer hover:border-on-surface transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">#1042</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">أمس</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">نورا سعيد</span>
+                  <div class="flex items-center justify-between text-on-surface-muted font-body text-body-sm">
+                    <span data-design-text-token="body-sm">1 منتج • كاش</span>
+                    <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">190 ج.م</span>
+                  </div>
+                </div>
+              </article>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Left Order Details Drawer (RTL, hidden by default; opens on card click) -->
+    <div id="order-drawer-backdrop" class="hidden fixed inset-0 bg-surface z-30"></div>
+    <aside id="order-drawer" aria-label="تفاصيل الطلب" class="hidden fixed top-0 left-0 bottom-0 w-[400px] bg-surface-card border-r border-border z-40 flex flex-col overflow-y-auto pb-24">
+      <div class="px-md py-md border-b border-border flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">#1048</span>
+          <span class="inline-block px-sm py-xs rounded-sm bg-status-new-bg text-status-new-text font-label text-label-sm" data-design-text-token="label-sm">جديد</span>
+        </div>
+        <button id="close-order-drawer" type="button" aria-label="إغلاق" class="p-xs text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-md flex flex-col gap-lg">
+        <!-- Customer & Address -->
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">بيانات العميل</h2>
+          <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">أحمد علي</p>
+          <a href="tel:01012345678" dir="ltr" class="w-fit font-label text-label-md text-primary hover:text-primary-hover tabular-nums" data-design-text-token="label-md">01012345678</a>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">15 شارع التحرير، الدقي، الجيزة</p>
+        </div>
+
+        <!-- Items -->
+        <div class="flex flex-col gap-sm border-t border-border pt-md">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">المنتجات</h2>
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-start justify-between gap-sm border-b border-border pb-sm">
+              <div class="flex flex-col">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">منتج تجريبي 1</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">مقاس M / لون أسود × 1</span>
+              </div>
+              <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">250 ج.م</span>
+            </div>
+            <div class="flex items-start justify-between gap-sm border-b border-border pb-sm">
+              <div class="flex flex-col">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">منتج تجريبي 2</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">مقاس L / لون بيج × 1</span>
+              </div>
+              <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">200 ج.م</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">الإجمالي (كاش)</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">450 ج.م</span>
+          </div>
+        </div>
+
+        <!-- Status History -->
+        <div class="flex flex-col gap-xs border-t border-border pt-md">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">سجل الحالة</h2>
+          <div class="flex items-center justify-between font-body text-body-sm text-on-surface-muted">
+            <span data-design-text-token="body-sm">تم استلام الطلب</span>
+            <span class="tabular-nums" data-design-text-token="body-sm">12:30 م</span>
+          </div>
+        </div>
+
+        <!-- Cash Collection & Status Buttons -->
+        <div class="flex flex-col gap-sm border-t border-border pt-md">
+          <button type="button" class="w-full rounded border border-border bg-surface-card text-on-surface px-md py-sm font-label text-label-md hover:border-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">تم تحصيل الكاش</button>
+          <div class="grid grid-cols-2 gap-sm">
+            <button type="button" class="rounded bg-primary text-on-primary px-sm py-sm font-label text-label-sm hover:bg-primary-hover" data-design-text-token="label-sm">تأكيد</button>
+            <button type="button" class="rounded border border-border bg-surface-card text-on-surface px-sm py-sm font-label text-label-sm hover:border-on-surface" data-design-text-token="label-sm">تجهيز</button>
+            <button type="button" class="rounded border border-border bg-surface-card text-on-surface px-sm py-sm font-label text-label-sm hover:border-on-surface" data-design-text-token="label-sm">شحن</button>
+            <button type="button" class="rounded border border-border bg-surface-card text-on-surface px-sm py-sm font-label text-label-sm hover:border-on-surface" data-design-text-token="label-sm">تم التسليم</button>
+          </div>
+        </div>
+
+        <!-- Cancel Order Flow (requires reason) -->
+        <form class="flex flex-col gap-sm border-t border-border pt-md">
+          <label for="cancel-reason-main" class="font-label text-label-md text-status-cancelled-text" data-design-text-token="label-md">إلغاء الطلب</label>
+          <textarea id="cancel-reason-main" required rows="2" placeholder="اكتب سبب الإلغاء..." class="w-full rounded-sm border border-border bg-surface text-on-surface px-sm py-xs font-body text-body-md focus:border-primary focus:ring-0"></textarea>
+          <button type="submit" class="w-full rounded border border-status-cancelled-text bg-status-cancelled-bg text-status-cancelled-text px-md py-sm font-label text-label-md" data-design-text-token="label-md">إلغاء الطلب</button>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('order-drawer');
+      var backdrop = document.getElementById('order-drawer-backdrop');
+      var closeBtn = document.getElementById('close-order-drawer');
+      var cards = document.querySelectorAll('[data-open-drawer="true"]');
+
+      function setDrawer(open) {
+        if (open) {
+          drawer.classList.remove('hidden');
+          backdrop.classList.remove('hidden');
+        } else {
+          drawer.classList.add('hidden');
+          backdrop.classList.add('hidden');
+        }
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('button')) return;
+          setDrawer(true);
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
+      if (backdrop) backdrop.addEventListener('click', function () { setDrawer(false); });
+    })();
+  </script>
+
+
+</body></html>

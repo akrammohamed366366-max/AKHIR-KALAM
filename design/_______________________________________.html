@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بازار سوايا — تسجيل الدخول</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f53efa0fe51b5f61===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4522E',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#94411F',
+        'surface': '#FAF7F2',
+        'surface-card': '#FFFFFF',
+        'surface-placeholder': '#EFE8DE',
+        'border': '#E8DFD3',
+        'on-surface': '#2A2420',
+        'on-surface-muted': '#6B5F55',
+        'olive': '#4F6B4A',
+        'on-olive': '#FFFFFF',
+        'featured': '#D4A64A',
+        'on-featured': '#2A2420',
+        'footer': '#2A2420',
+        'on-footer': '#FAF7F2',
+        'on-footer-muted': '#C8C6C2',
+        'status-new-bg': '#E8F1FA',
+        'status-new-text': '#1E4E8C',
+        'status-confirmed-bg': '#FDF3DC',
+        'status-confirmed-text': '#7A5200',
+        'status-shipped-bg': '#E6ECF5',
+        'status-shipped-text': '#1B365D',
+        'status-delivered-bg': '#E6F4EA',
+        'status-delivered-text': '#1E5E32',
+        'status-cancelled-bg': '#FCEAEA',
+        'status-cancelled-text': '#9E2A2B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Tajawal"', 'sans-serif'],
+        'title': ['"Tajawal"', 'sans-serif'],
+        'body': ['"Tajawal"', 'sans-serif'],
+        'label': ['"Tajawal"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-center px-md py-2xl overflow-x-hidden">
+    <main class="w-full max-w-[420px] mx-auto flex flex-col items-center gap-lg">
+      <a href="#" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">بازار سوايا</a>
+
+      <div class="w-full bg-surface-card border border-border rounded overflow-hidden">
+        <!-- Tabs -->
+        <div class="grid grid-cols-2 border-b border-border" role="tablist" aria-label="تسجيل الدخول أو حساب جديد">
+          <button id="tab-login-d" type="button" role="tab" aria-selected="true" aria-controls="panel-login-d" class="py-sm text-center font-label text-label-md text-on-surface border-b-2 border-primary">
+            <span data-design-text-token="label-md">دخول</span>
+          </button>
+          <button id="tab-register-d" type="button" role="tab" aria-selected="false" aria-controls="panel-register-d" class="py-sm text-center font-body text-body-md text-on-surface-muted border-b-2 border-transparent hover:text-on-surface">
+            <span data-design-text-token="body-md">حساب جديد</span>
+          </button>
+        </div>
+
+        <!-- Login Panel -->
+        <div id="panel-login-d" role="tabpanel" aria-labelledby="tab-login-d" class="p-lg flex flex-col gap-md">
+          <button type="button" class="inline-flex items-center justify-center gap-sm w-full rounded border border-border bg-surface-card text-on-surface px-md py-sm font-label text-label-md hover:border-on-surface transition-colors duration-state-change ease-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"></path>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"></path>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"></path>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"></path>
+            </svg>
+            <span data-design-text-token="label-md">المتابعة بحساب جوجل</span>
+          </button>
+
+          <div class="flex items-center gap-sm">
+            <div class="flex-1 h-px bg-border"></div>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">أو</span>
+            <div class="flex-1 h-px bg-border"></div>
+          </div>
+
+          <form class="flex flex-col gap-md" novalidate>
+            <div class="flex flex-col gap-xs">
+              <label for="login-email-d" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">البريد الإلكتروني</label>
+              <input id="login-email-d" type="email" dir="ltr" class="w-full text-right rounded-sm border border-border bg-surface text-on-surface px-sm py-sm font-body text-body-md focus:border-primary focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="login-pass-d" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">كلمة المرور</label>
+              <div class="relative flex items-center">
+                <input id="login-pass-d" type="password" dir="ltr" class="w-full text-right rounded-sm border border-border bg-surface text-on-surface pr-sm pl-xl py-sm font-body text-body-md focus:border-primary focus:ring-0">
+                <button type="button" data-toggle-pass="login-pass-d" aria-label="إظهار أو إخفاء كلمة المرور" class="absolute left-sm text-on-surface-muted hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center w-full rounded bg-primary text-on-primary px-md py-sm font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">دخول</span>
+            </button>
+
+            <div class="text-center">
+              <a href="#" class="font-body text-body-sm text-primary hover:text-primary-hover" data-design-text-token="body-sm">نسيت كلمة المرور؟</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- Register Panel (hidden by default) -->
+        <div id="panel-register-d" role="tabpanel" aria-labelledby="tab-register-d" class="hidden p-lg flex flex-col gap-md">
+          <form class="flex flex-col gap-md" novalidate>
+            <div class="flex flex-col gap-xs">
+              <label for="reg-name-d" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">الاسم</label>
+              <input id="reg-name-d" type="text" class="w-full rounded-sm border border-border bg-surface text-on-surface px-sm py-sm font-body text-body-md focus:border-primary focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="reg-email-d" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">البريد</label>
+              <input id="reg-email-d" type="email" dir="ltr" class="w-full text-right rounded-sm border border-border bg-surface text-on-surface px-sm py-sm font-body text-body-md focus:border-primary focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="reg-phone-d" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">رقم الموبايل</label>
+              <input id="reg-phone-d" type="tel" dir="ltr" class="w-full text-right rounded-sm border border-border bg-surface text-on-surface px-sm py-sm font-body text-body-md tabular-nums focus:border-primary focus:ring-0">
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">لازم يكون 11 رقم ويبدأ بـ 01</p>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="reg-pass-d" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">كلمة المرور</label>
+              <div class="relative flex items-center">
+                <input id="reg-pass-d" type="password" dir="ltr" class="w-full text-right rounded-sm border border-border bg-surface text-on-surface pr-sm pl-xl py-sm font-body text-body-md focus:border-primary focus:ring-0">
+                <button type="button" data-toggle-pass="reg-pass-d" aria-label="إظهار أو إخفاء كلمة المرور" class="absolute left-sm text-on-surface-muted hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">من 8 أحرف على الأقل</p>
+            </div>
+
+            <label class="flex items-start gap-sm cursor-pointer">
+              <input type="checkbox" class="mt-xs rounded-sm border-border text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                موافق على <a href="#" class="text-primary underline">الشروط والأحكام</a> و<a href="#" class="text-primary underline">سياسة الخصوصية</a>
+              </span>
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center w-full rounded bg-primary text-on-primary px-md py-sm font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">إنشاء الحساب</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var tabLogin = document.getElementById('tab-login-d');
+      var tabReg = document.getElementById('tab-register-d');
+      var panelLogin = document.getElementById('panel-login-d');
+      var panelReg = document.getElementById('panel-register-d');
+
+      function activate(showLogin) {
+        if (showLogin) {
+          panelLogin.classList.remove('hidden');
+          panelReg.classList.add('hidden');
+          tabLogin.setAttribute('aria-selected', 'true');
+          tabReg.setAttribute('aria-selected', 'false');
+          tabLogin.className = 'py-sm text-center font-label text-label-md text-on-surface border-b-2 border-primary';
+          tabReg.className = 'py-sm text-center font-body text-body-md text-on-surface-muted border-b-2 border-transparent hover:text-on-surface';
+        } else {
+          panelReg.classList.remove('hidden');
+          panelLogin.classList.add('hidden');
+          tabReg.setAttribute('aria-selected', 'true');
+          tabLogin.setAttribute('aria-selected', 'false');
+          tabReg.className = 'py-sm text-center font-label text-label-md text-on-surface border-b-2 border-primary';
+          tabLogin.className = 'py-sm text-center font-body text-body-md text-on-surface-muted border-b-2 border-transparent hover:text-on-surface';
+        }
+      }
+      if (tabLogin && tabReg) {
+        tabLogin.addEventListener('click', function () { activate(true); });
+        tabReg.addEventListener('click', function () { activate(false); });
+      }
+      document.querySelectorAll('[data-toggle-pass]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var input = document.getElementById(btn.getAttribute('data-toggle-pass'));
+          if (input) input.type = input.type === 'password' ? 'text' : 'password';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

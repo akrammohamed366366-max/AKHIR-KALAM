@@ -1,0 +1,47 @@
+:root {
+  --color-page: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-surface-placeholder: #EFE8DE;
+  --color-border: #E8DFD3;
+  --color-text: #2A2420;
+  --color-text-muted: #6B5F55;
+  --color-primary: #B4522E;
+  --color-primary-hover: #94411F;
+  --color-on-primary: #FFFFFF;
+  --color-olive: #4F6B4A;
+  --color-on-olive: #FFFFFF;
+  --color-gold: #D4A64A;
+  --color-on-gold: #2A2420;
+  --color-dark: #2A2420;
+  --color-on-dark: #FAF7F2;
+  --color-on-dark-muted: #C8C6C2;
+
+  /* Order status colors */
+  --color-status-new-bg: #E8F1FA;
+  --color-status-new-text: #1E4E8C;
+  --color-status-confirmed-bg: #FDF3DC;
+  --color-status-confirmed-text: #7A5200;
+  --color-status-packed-bg: #4F6B4A;
+  --color-status-packed-text: #FFFFFF;
+  --color-status-shipped-bg: #E6ECF5;
+  --color-status-shipped-text: #1B365D;
+  --color-status-delivered-bg: #E6F4EA;
+  --color-status-delivered-text: #1E5E32;
+  --color-status-cancelled-bg: #FCEAEA;
+  --color-status-cancelled-text: #9E2A2B;
+
+  /* Color swatch tokens */
+  --color-swatch-terracotta: #B4522E;
+  --color-swatch-olive: #4F6B4A;
+  --color-swatch-brown: #2A2420;
+  --color-swatch-beige: #EFE8DE;
+  --color-swatch-navy: #1B365D;
+  --color-swatch-cream: #FAF7F2;
+
+  /* Typography */
+  --font-tajawal: "Tajawal", Tahoma, Arial, sans-serif;
+
+  /* Radius (max 8px) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
