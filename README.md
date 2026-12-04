@@ -8,7 +8,25 @@
 
 - Node.js 18 أو أحدث
 - حساب Firebase ومشروع على خطة Spark
-- تعبئة متغيرات البيئة في `.env.local` (انسخ `.env.example` وأضف بيانات مشروعك عند الحاجة)
+- ملف متغيرات البيئة `.env.local` (انسخ `.env.example` وأضف مفاتيح Firebase الخاصة بك)
+
+## إعداد متغيرات البيئة (`.env.local`)
+
+1. انسخ ملف القالب `.env.example` إلى `.env.local`:
+   ```bash
+   cp .env.example .env.local
+   ```
+2. افتح لوحة تحكم Firebase -> `Project Settings` -> `General` -> `Your apps` وانسخ القيم إلى `.env.local`:
+   - `VITE_FIREBASE_API_KEY`
+   - `VITE_FIREBASE_AUTH_DOMAIN`
+   - `VITE_FIREBASE_PROJECT_ID`
+   - `VITE_FIREBASE_STORAGE_BUCKET`
+   - `VITE_FIREBASE_MESSAGING_SENDER_ID`
+   - `VITE_FIREBASE_APP_ID`
+   - `VITE_ADMIN_EMAIL` (البريد الإلكتروني لحساب مدير المتجر)
+   - `VITE_APPCHECK_SITE_KEY` (اختياري للإنتاج فقط)
+
+> ملف `.env.local` مستبعد تلقائيًا في `.gitignore` ولن يتم رفعه على GitHub لحماية بيانات مشروعك.
 
 ## التشغيل المحلي
 
@@ -22,6 +40,19 @@ npm run dev
 ```bash
 npm run typecheck
 ```
+
+## الربط والرفع على GitHub
+
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/<USERNAME>/<REPO_NAME>.git
+git push -u origin main
+```
+
+عند ربط المستودع بأي خدمة نشر تلقائي (مثل GitHub Actions أو Vercel أو Netlify)، أضف نفس متغيرات البيئة الموجودة في `.env.example` داخل إعدادات **Environment Variables / Secrets** الخاصة بالمنصة قبل تشغيل `npm run build`.
 
 ## النشر
 

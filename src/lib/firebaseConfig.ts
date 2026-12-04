@@ -1,8 +1,8 @@
 export const firebaseConfig = {
-  apiKey: 'AIzaSyCzUOkG5XL_TC30rmSBlTRja_pxBU1Y1Lg',
-  authDomain: 'akhir-kalam.firebaseapp.com',
-  projectId: 'akhir-kalam',
-  storageBucket: 'akhir-kalam.firebasestorage.app',
-  messagingSenderId: '380601340147',
-  appId: '1:380601340147:web:3fea68fcb8b1d3b16e2786',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY?.trim() ?? '',
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN?.trim() ?? '',
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID?.trim() ?? '',
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET?.trim() ?? '',
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID?.trim() ?? '',
+  appId: import.meta.env.VITE_FIREBASE_APP_ID?.trim() ?? '',
 };

@@ -16,7 +16,12 @@ function pickConfigValue(envVal: string | undefined, fallbackVal: string): strin
 }
 
 function isConfiguredValue(val: string): boolean {
-  return Boolean(val && !val.startsWith('PASTE_'));
+  return Boolean(
+    val &&
+      !val.startsWith('PASTE_') &&
+      !val.startsWith('YOUR_') &&
+      !val.startsWith('[')
+  );
 }
 
 const resolvedConfig = {
