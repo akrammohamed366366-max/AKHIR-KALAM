@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Heart } from 'lucide-react';
 import { FirestoreProductDoc } from '../types';
 import { formatPriceRange } from '../lib/format';
 import { getProductRatingSummary } from '../lib/ratings';
@@ -12,27 +13,41 @@ export interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { addToCart } = useStore();
+  const { addToCart, isFavorite, toggleFavorite } = useStore();
   const prices = product.variants.map((v) => v.price);
   const priceText = formatPriceRange(prices);
   const isSingleVariant = product.variants.length === 1;
   const singleVariant = isSingleVariant ? product.variants[0] : null;
   const isOutOfStock = product.variants.every((v) => v.stock <= 0);
   const ratingSummary = getProductRatingSummary(product);
+  const favorited = isFavorite(product.id);
 
   return (
     <article className="bg-surface border border-border rounded-md overflow-hidden flex flex-col">
-      <Link
-        to={`/product/${product.id}`}
-        className="relative block aspect-[4/5] w-full bg-surface-placeholder overflow-hidden"
-      >
-        <ImageWithFallback src={product.images[0]} alt={product.name} />
+      <div className="relative aspect-[4/5] w-full bg-surface-placeholder overflow-hidden">
+        <Link to={`/product/${product.id}`} className="block w-full h-full">
+          <ImageWithFallback src={product.images[0]} alt={product.name} />
+        </Link>
         {product.featured && (
-          <span className="absolute top-2 right-2 bg-gold text-on-gold text-label-sm px-2 py-0.5 rounded-sm">
+          <span className="absolute top-2 right-2 bg-gold text-on-gold text-label-sm px-2 py-0.5 rounded-sm pointer-events-none">
             مميز
           </span>
         )}
-      </Link>
+        <button
+          type="button"
+          onClick={() => toggleFavorite(product.id)}
+          aria-pressed={favorited}
+          aria-label={favorited ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}
+          title={favorited ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}
+          className="absolute top-2 left-2 w-8 h-8 rounded-md bg-surface/95 border border-border flex items-center justify-center hover:bg-page transition-colors duration-150 cursor-pointer"
+        >
+          <Heart
+            className={`w-4 h-4 transition-colors duration-150 ${
+              favorited ? 'text-primary fill-primary' : 'text-text-muted'
+            }`}
+          />
+        </button>
+      </div>
 
       <div className="p-3 flex-1 flex flex-col justify-between gap-3">
         <div className="flex flex-col gap-1">

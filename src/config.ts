@@ -1,4 +1,4 @@
-export const STORE_NAME = 'بازار سوايا';
+export const STORE_NAME = 'AKHIR KALAM';
 export const STORE_COPYRIGHT_YEAR = '2026';
 export const ADMIN_EMAIL = (
   import.meta.env.VITE_ADMIN_EMAIL?.trim() || 'akrammohamed366366@gmail.com'

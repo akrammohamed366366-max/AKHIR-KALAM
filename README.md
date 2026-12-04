@@ -1,4 +1,4 @@
-# بازار سوايا
+# AKHIR KALAM
 
 متجر إلكتروني ولوحة إدارة تعمل على خطة Firebase المجانية (Spark) باستخدام Firebase Authentication وCloud Firestore وFirebase Hosting.
 

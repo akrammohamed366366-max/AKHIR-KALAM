@@ -6,6 +6,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { usePermissions } from '../../hooks/usePermissions';
 import { useStore } from '../../hooks/useStore';
 import { formatPrice, validateEgyptianPhone } from '../../lib/format';
+import { DeliveryLocationPicker } from '../../components/maps/DeliveryLocationPicker';
 import { Button, Card, EmptyState, Input, Select, Skeleton } from '../../components/ui';
 
 export const CheckoutPage: React.FC = () => {
@@ -225,7 +226,7 @@ export const CheckoutPage: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 pb-24 md:pb-0">
       <h1 className="text-headline-lg text-text">إتمام الطلب</h1>
 
       {!isEmailVerified && (
@@ -277,8 +278,12 @@ export const CheckoutPage: React.FC = () => {
         </Card>
       )}
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        <div className="lg:col-span-2 flex flex-col gap-4">
+      <form
+        id="checkout-form"
+        onSubmit={handleSubmit}
+        className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+      >
+        <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
           {addresses.length > 0 && (
             <Card>
               <Select
@@ -333,6 +338,16 @@ export const CheckoutPage: React.FC = () => {
               }
             />
 
+            <DeliveryLocationPicker
+              onPickLocation={(loc) => {
+                setStreet(loc.street);
+                if (loc.landmark) {
+                  setLandmark(loc.landmark);
+                }
+                showToast('تم تحديد الموقع في بيانات التوصيل');
+              }}
+            />
+
             <Input
               label="الشارع والمنطقة"
               value={street}
@@ -374,7 +389,7 @@ export const CheckoutPage: React.FC = () => {
                 <label htmlFor="checkout-notes" className="text-label-sm text-text">
                   ملاحظات التوصيل (اختياري)
                 </label>
-                <span className="text-body-sm text-text-muted">{notes.length} / 300</span>
+                <span className="text-body-sm text-text-muted tabular-nums">{notes.length} / 300</span>
               </div>
               <textarea
                 id="checkout-notes"
@@ -390,15 +405,15 @@ export const CheckoutPage: React.FC = () => {
 
           <Card className="flex flex-col gap-3">
             <h2 className="text-title-md text-text border-b border-border pb-2">طريقة الدفع</h2>
-            <label className="flex items-center gap-3 p-3 rounded-md border border-primary bg-page cursor-pointer">
+            <label className="flex items-center gap-3 p-3 rounded-md border border-primary bg-page cursor-pointer min-h-11">
               <input type="radio" name="payment" defaultChecked className="accent-primary" />
               <span className="text-label-md text-text">كاش عند الاستلام</span>
             </label>
           </Card>
         </div>
 
-        {/* Order Summary */}
-        <Card className="flex flex-col gap-4">
+        {/* Order Summary (Sticky on Desktop) */}
+        <Card className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-20 flex flex-col gap-4">
           <h2 className="text-title-md text-text border-b border-border pb-2">ملخص الطلب</h2>
 
           {refreshingCart ? (
@@ -418,7 +433,7 @@ export const CheckoutPage: React.FC = () => {
                     <span className={item.available ? 'text-text' : 'text-status-cancelled-text'}>
                       {item.name} × {item.qty} {opts ? `(${opts})` : ''}
                     </span>
-                    <span className="font-bold text-text shrink-0">
+                    <span className="font-bold text-text shrink-0 tabular-nums">
                       {item.unitPrice > 0 ? formatPrice(item.unitPrice * item.qty) : '—'}
                     </span>
                   </div>
@@ -430,15 +445,15 @@ export const CheckoutPage: React.FC = () => {
           <div className="border-t border-border pt-3 flex flex-col gap-2 text-body-md">
             <div className="flex justify-between">
               <span className="text-text-muted">المجموع الفرعي</span>
-              <span>{formatPrice(cartSubtotal)}</span>
+              <span className="tabular-nums">{formatPrice(cartSubtotal)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-text-muted">مصاريف الشحن</span>
-              <span>{formatPrice(shippingFee)}</span>
+              <span className="tabular-nums">{formatPrice(shippingFee)}</span>
             </div>
             <div className="flex justify-between text-title-md border-t border-border pt-2">
               <span>الإجمالي</span>
-              <span className="text-primary">{formatPrice(total)}</span>
+              <span className="text-primary tabular-nums">{formatPrice(total)}</span>
             </div>
           </div>
 
@@ -474,6 +489,24 @@ export const CheckoutPage: React.FC = () => {
           </Button>
         </Card>
       </form>
+
+      {/* Mobile Sticky Bottom Submit Bar (minimalHeader hides CustomerLayout bottom tab bar on /checkout) */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-border px-4 py-3 flex items-center justify-between gap-3">
+        <div className="flex flex-col min-w-0">
+          <span className="text-[11px] text-text-muted">الإجمالي شامل الشحن</span>
+          <span className="text-title-md text-primary font-bold tabular-nums">
+            {formatPrice(total)}
+          </span>
+        </div>
+        <Button
+          type="submit"
+          form="checkout-form"
+          disabled={cannotSubmit}
+          className="min-w-40"
+        >
+          {submitting ? 'جاري التأكيد...' : 'تأكيد الطلب'}
+        </Button>
+      </div>
     </div>
   );
 };

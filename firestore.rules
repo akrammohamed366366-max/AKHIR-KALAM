@@ -80,6 +80,17 @@ service cloud.firestore {
         && tsOk('lastLoginAt') && tsOk('lastOrderAt')
         && (request.resource.data.phone == '' || request.resource.data.phone.matches('^01[0125][0-9]{8}$'));
       allow delete: if false;
+
+      match /assistantMessages/{msgId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && realUser()
+          && request.resource.data.keys().hasOnly(['role', 'text', 'mode', 'webSources', 'mapSources', 'createdAt'])
+          && request.resource.data.keys().hasAll(['role', 'text', 'mode', 'createdAt'])
+          && request.resource.data.role in ['user', 'model']
+          && request.resource.data.text is string && request.resource.data.text.size() <= 8000
+          && request.resource.data.mode in ['general', 'fast', 'search', 'maps']
+          && request.resource.data.createdAt == request.time;
+      }
     }
 
     // ============ staff (only the hard-coded admin writes) ============

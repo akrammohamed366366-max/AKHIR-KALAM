@@ -1,7 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
-  ChevronDown,
   History,
   LayoutDashboard,
   LogOut,
@@ -89,6 +88,19 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
   const [newOrdersCount, setNewOrdersCount] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => loadSoundEnabled());
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
@@ -147,6 +159,8 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       }),
     [isAdmin, can]
   );
+
+  const mobileQuickNav = useMemo(() => allowedNav.slice(0, 4), [allowedNav]);
 
   const hasRouteAccess = useMemo(() => {
     if (!firebaseUser) return false;
@@ -256,9 +270,9 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       }}
     >
       <div dir="rtl" className="min-h-screen flex flex-col lg:flex-row bg-page text-text">
-        {/* Desktop Right Sidebar */}
-        <aside className="hidden lg:flex w-[240px] shrink-0 bg-dark text-on-dark flex-col justify-between min-h-screen sticky top-0 h-screen">
-          <div className="p-4 flex flex-col gap-6">
+        {/* DESKTOP RIGHT SIDEBAR */}
+        <aside className="hidden lg:flex w-[256px] shrink-0 bg-dark text-on-dark flex-col justify-between min-h-screen sticky top-0 h-screen">
+          <div className="p-4 flex flex-col gap-6 overflow-y-auto">
             <div className="pb-4 border-b border-on-dark/15">
               <div className="text-title-md text-on-dark">{displayName}</div>
               <div className="text-body-sm text-on-dark-muted">لوحة الإدارة</div>
@@ -284,7 +298,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                     <Icon className="w-4 h-4 shrink-0" />
                     <span className="flex-1">{item.label}</span>
                     {showOrdersBadge && (
-                      <span className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-status-cancelled-text text-on-primary text-[11px] font-bold leading-none">
+                      <span className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-status-cancelled-text text-on-primary text-[11px] font-bold leading-none tabular-nums">
                         {newOrdersCount}
                       </span>
                     )}
@@ -313,95 +327,171 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           </div>
         </aside>
 
-        {/* Tablet / Mobile Header & Dropdown Menu */}
+        {/* MAIN COLUMN */}
         <div className="flex-1 min-w-0 flex flex-col">
+          {/* MOBILE SLIM HEADER (< lg) */}
           <header className="lg:hidden bg-dark text-on-dark border-b border-border sticky top-0 z-30">
             <div className="px-4 h-14 flex items-center justify-between gap-2">
-              <span className="text-title-md truncate">{displayName} — {title}</span>
-              <div className="flex items-center gap-2 shrink-0">
-                {canViewOrders && SoundToggleButton(true)}
+              <div className="flex items-center gap-2 min-w-0">
                 <button
                   type="button"
-                  onClick={() => setMenuOpen((prev) => !prev)}
+                  onClick={() => setMenuOpen(true)}
                   aria-expanded={menuOpen}
-                  aria-label="قائمة الإدارة"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-on-dark/25 text-body-sm font-bold cursor-pointer"
+                  aria-label="فتح قائمة الإدارة"
+                  className="w-11 h-11 rounded-md border border-on-dark/25 flex items-center justify-center text-on-dark hover:bg-on-dark/10 shrink-0 cursor-pointer"
                 >
-                  {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-                  <span>القائمة</span>
-                  <ChevronDown className="w-4 h-4" />
+                  <Menu className="w-5 h-5" />
                 </button>
+                <span className="text-title-md truncate">{title}</span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                {canViewOrders && SoundToggleButton(true)}
               </div>
             </div>
-
-            {menuOpen && (
-              <div className="px-4 pb-4 pt-2 border-t border-on-dark/15 flex flex-col gap-1 bg-dark">
-                {allowedNav.map((item) => {
-                  const Icon = item.icon;
-                  const showOrdersBadge = item.to === '/admin/orders' && newOrdersCount > 0;
-                  return (
-                    <NavLink
-                      key={item.to}
-                      to={item.to}
-                      end={item.end}
-                      onClick={() => setMenuOpen(false)}
-                      className={({ isActive }) =>
-                        `flex items-center gap-3 px-3 py-2 rounded-md text-body-md font-bold transition-colors duration-150 ${
-                          isActive ? 'bg-primary text-on-primary' : 'text-on-dark-muted hover:text-on-dark'
-                        }`
-                      }
-                    >
-                      <Icon className="w-4 h-4" />
-                      <span className="flex-1">{item.label}</span>
-                      {showOrdersBadge && (
-                        <span className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-status-cancelled-text text-on-primary text-[11px] font-bold leading-none">
-                          {newOrdersCount}
-                        </span>
-                      )}
-                    </NavLink>
-                  );
-                })}
-                <div className="border-t border-on-dark/15 mt-2 pt-2 flex flex-col gap-1">
-                  <Link
-                    to="/"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-3 px-3 py-2 rounded-md text-body-md text-on-dark-muted hover:text-on-dark"
-                  >
-                    <Store className="w-4 h-4" />
-                    <span>عرض المتجر</span>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="flex items-center gap-3 px-3 py-2 rounded-md text-body-md text-on-dark-muted hover:text-on-dark text-right cursor-pointer"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span>تسجيل الخروج</span>
-                  </button>
-                </div>
-              </div>
-            )}
           </header>
 
-          {/* Desktop Title Bar */}
-          <div className="hidden lg:flex items-center justify-between px-6 h-16 bg-surface border-b border-border">
-            <h1 className="text-headline-lg text-text">{title}</h1>
-            <div className="flex items-center gap-3">
-              {canViewOrders && SoundToggleButton(false)}
-              <Link
-                to="/"
-                className="text-body-sm font-bold text-primary hover:underline"
-              >
-                عرض المتجر
-              </Link>
+          {/* DESKTOP TITLE BAR (>= lg) */}
+          <div className="hidden lg:block bg-surface border-b border-border sticky top-0 z-20">
+            <div className="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between">
+              <h1 className="text-headline-lg text-text">{title}</h1>
+              <div className="flex items-center gap-3">
+                {canViewOrders && SoundToggleButton(false)}
+                <Link
+                  to="/"
+                  className="text-body-sm font-bold text-primary hover:underline"
+                >
+                  عرض المتجر
+                </Link>
+              </div>
             </div>
           </div>
 
-          {/* Page Content */}
-          <main className="flex-1 p-4 md:p-6 min-w-0">
+          {/* PAGE CONTENT */}
+          <main className="flex-1 p-4 md:p-6 pb-24 lg:pb-8 min-w-0 max-w-[1440px] w-full mx-auto">
             {children}
           </main>
         </div>
+
+        {/* MOBILE SLIDE-IN NAVIGATION DRAWER (< lg) */}
+        {menuOpen && (
+          <div
+            className="lg:hidden fixed inset-0 z-50 bg-dark/50 flex justify-start"
+            onClick={() => setMenuOpen(false)}
+          >
+            <aside
+              onClick={(e) => e.stopPropagation()}
+              className="w-[280px] max-w-[85vw] bg-dark text-on-dark h-full flex flex-col justify-between p-4 overflow-y-auto"
+            >
+              <div className="flex flex-col gap-5">
+                <div className="flex items-center justify-between border-b border-on-dark/15 pb-3">
+                  <div>
+                    <div className="text-title-md text-on-dark">{displayName}</div>
+                    <div className="text-body-sm text-on-dark-muted">لوحة الإدارة</div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setMenuOpen(false)}
+                    aria-label="إغلاق القائمة"
+                    className="w-11 h-11 rounded-md flex items-center justify-center text-on-dark-muted hover:text-on-dark hover:bg-on-dark/10 cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <nav aria-label="قائمة الإدارة الجانبية" className="flex flex-col gap-1">
+                  {allowedNav.map((item) => {
+                    const Icon = item.icon;
+                    const showOrdersBadge = item.to === '/admin/orders' && newOrdersCount > 0;
+                    return (
+                      <NavLink
+                        key={item.to}
+                        to={item.to}
+                        end={item.end}
+                        onClick={() => setMenuOpen(false)}
+                        className={({ isActive }) =>
+                          `flex items-center gap-3 px-3 min-h-11 rounded-md text-body-md font-bold transition-colors duration-150 ${
+                            isActive
+                              ? 'bg-primary text-on-primary'
+                              : 'text-on-dark-muted hover:text-on-dark hover:bg-on-dark/10'
+                          }`
+                        }
+                      >
+                        <Icon className="w-4 h-4 shrink-0" />
+                        <span className="flex-1">{item.label}</span>
+                        {showOrdersBadge && (
+                          <span className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-status-cancelled-text text-on-primary text-[11px] font-bold leading-none tabular-nums">
+                            {newOrdersCount}
+                          </span>
+                        )}
+                      </NavLink>
+                    );
+                  })}
+                </nav>
+              </div>
+
+              <div className="border-t border-on-dark/15 pt-3 flex flex-col gap-1">
+                <Link
+                  to="/"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 px-3 min-h-11 rounded-md text-body-md text-on-dark-muted hover:text-on-dark hover:bg-on-dark/10"
+                >
+                  <Store className="w-4 h-4" />
+                  <span>عرض المتجر</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="flex items-center gap-3 px-3 min-h-11 rounded-md text-body-md text-on-dark-muted hover:text-on-dark hover:bg-on-dark/10 text-right cursor-pointer"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span>تسجيل الخروج</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+        )}
+
+        {/* MOBILE BOTTOM QUICK-NAV BAR (< lg) */}
+        <nav
+          aria-label="التنقل السريع للإدارة"
+          className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-border h-16 flex items-stretch justify-around"
+        >
+          {mobileQuickNav.map((item) => {
+            const Icon = item.icon;
+            const showOrdersBadge = item.to === '/admin/orders' && newOrdersCount > 0;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `flex-1 flex flex-col items-center justify-center gap-0.5 text-[11px] transition-colors duration-150 ${
+                    isActive ? 'text-primary font-bold' : 'text-text-muted'
+                  }`
+                }
+              >
+                <div className="relative">
+                  <Icon className="w-5 h-5" />
+                  {showOrdersBadge && (
+                    <span className="absolute -top-1.5 -left-2.5 min-w-4 h-4 px-1 rounded-full bg-status-cancelled-text text-on-primary text-[10px] font-bold flex items-center justify-center leading-none tabular-nums">
+                      {newOrdersCount}
+                    </span>
+                  )}
+                </div>
+                <span className="truncate max-w-full px-1">{item.label}</span>
+              </NavLink>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label="المزيد من الأقسام"
+            className="flex-1 flex flex-col items-center justify-center gap-0.5 text-[11px] text-text-muted cursor-pointer"
+          >
+            <Menu className="w-5 h-5" />
+            <span>المزيد</span>
+          </button>
+        </nav>
 
         <Toast />
       </div>

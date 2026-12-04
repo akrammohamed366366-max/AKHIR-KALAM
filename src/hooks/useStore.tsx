@@ -10,7 +10,21 @@ import {
   subscribeStoreSettings,
 } from '../firebase/db';
 import { usePermissions } from './usePermissions';
+import {
+  loadFavoritesFromStorage,
+  saveFavoritesToStorage,
+  toggleFavoriteId,
+} from '../lib/favorites';
+import { formatPrice } from '../lib/format';
 import { DEFAULT_LOW_STOCK_THRESHOLD, normalizeLowStockThreshold } from '../lib/lowStock';
+import {
+  findTriggeredPriceDrops,
+  loadPriceAlertsFromStorage,
+  PriceAlertEntry,
+  PriceDropNotification,
+  savePriceAlertsToStorage,
+  togglePriceAlertEntry,
+} from '../lib/priceAlerts';
 import {
   FirestoreCategoryDoc,
   FirestoreOrderDoc,
@@ -108,8 +122,11 @@ function mapFirestoreSettings(docData: FirestoreSettingsDoc | null): StoreSettin
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .map(({ id, name, fee, active }) => ({ id, name, fee, active }));
 
+  const rawName = docData.storeName?.trim();
+  const normalizedName = !rawName || rawName === 'بازار سوايا' ? STORE_NAME : rawName;
+
   return {
-    storeName: docData.storeName || STORE_NAME,
+    storeName: normalizedName,
     phone: docData.phone || '',
     whatsapp: docData.whatsapp || '',
     minOrder: Number(docData.minOrder ?? 0),
@@ -148,6 +165,25 @@ interface StoreContextValue {
   clearCart: () => void;
   refreshCartFromServer: () => Promise<Record<string, FirestoreProductDoc | null>>;
   reorderOrder: (order: FirestoreOrderDoc) => void;
+
+  // Favorites (wishlist persisted in localStorage)
+  favoriteIds: string[];
+  favoritesCount: number;
+  isFavorite: (productId: string) => boolean;
+  toggleFavorite: (productId: string) => void;
+  clearFavorites: () => void;
+
+  // Price drop alerts (persisted in localStorage)
+  priceAlerts: PriceAlertEntry[];
+  priceDrops: PriceDropNotification[];
+  getPriceAlert: (productId: string) => PriceAlertEntry | undefined;
+  togglePriceAlert: (params: {
+    productId: string;
+    productName: string;
+    variantId?: string;
+    watchedPrice: number;
+  }) => void;
+  dismissPriceDrop: (productId: string, currentPrice: number) => void;
 
   // Settings
   updateSettings: (next: StoreSettings) => Promise<void>;
@@ -197,11 +233,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [refreshingCart, setRefreshingCart] = useState(false);
 
   const [cartLines, setCartLines] = useState<StoredCartLine[]>(() => loadCartFromStorage());
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(() => loadFavoritesFromStorage());
+  const [priceAlerts, setPriceAlerts] = useState<PriceAlertEntry[]>(() =>
+    loadPriceAlertsFromStorage()
+  );
   const [settings, setSettings] = useState<StoreSettings>(DEFAULT_SETTINGS);
   const [settingsExists, setSettingsExists] = useState<boolean | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [toast, setToast] = useState<ToastState | null>(null);
   const autoSeedAttemptedRef = useRef(false);
+  const notifiedPriceDropsRef = useRef<Set<string>>(new Set());
 
   // Single shared Firestore subscription for active products, categories, and store settings
   useEffect(() => {
@@ -264,6 +305,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     saveCartToStorage(cartLines);
   }, [cartLines]);
+
+  useEffect(() => {
+    saveFavoritesToStorage(favoriteIds);
+  }, [favoriteIds]);
+
+  useEffect(() => {
+    savePriceAlertsToStorage(priceAlerts);
+  }, [priceAlerts]);
 
   const catalogLoading = !productsLoaded || !categoriesLoaded;
 
@@ -505,6 +554,94 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setCartLines([]);
   }, []);
 
+  const favoriteIdSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
+
+  const favoritesCount = useMemo(() => {
+    if (products.length === 0) return favoriteIds.length;
+    const activeIds = new Set(products.filter((p) => p.active).map((p) => p.id));
+    return favoriteIds.filter((id) => activeIds.has(id)).length;
+  }, [favoriteIds, products]);
+
+  const isFavorite = useCallback(
+    (productId: string) => favoriteIdSet.has(productId),
+    [favoriteIdSet]
+  );
+
+  const toggleFavorite = useCallback(
+    (productId: string) => {
+      const { next, added } = toggleFavoriteId(favoriteIds, productId);
+      setFavoriteIds(next);
+      if (added) {
+        showToast('تمت الإضافة للمفضلة', 'عرض المفضلة', '/favorites');
+      } else {
+        showToast('تمت الإزالة من المفضلة');
+      }
+    },
+    [favoriteIds, showToast]
+  );
+
+  const clearFavorites = useCallback(() => {
+    setFavoriteIds([]);
+    showToast('تم مسح قائمة المفضلة');
+  }, [showToast]);
+
+  const priceDrops = useMemo(
+    () => findTriggeredPriceDrops(priceAlerts, products),
+    [priceAlerts, products]
+  );
+
+  useEffect(() => {
+    if (priceDrops.length === 0) return;
+    const firstUnnotified = priceDrops.find((drop) => {
+      const key = `${drop.productId}:${drop.currentPrice}`;
+      return !notifiedPriceDropsRef.current.has(key);
+    });
+    if (!firstUnnotified) return;
+
+    priceDrops.forEach((drop) => {
+      notifiedPriceDropsRef.current.add(`${drop.productId}:${drop.currentPrice}`);
+    });
+
+    showToast(
+      `انخفاض السعر! «${firstUnnotified.productName}» أصبح ${formatPrice(firstUnnotified.currentPrice)}`,
+      'عرض المنتج',
+      `/product/${firstUnnotified.productId}`
+    );
+  }, [priceDrops, showToast]);
+
+  const getPriceAlert = useCallback(
+    (productId: string) => priceAlerts.find((a) => a.productId === productId),
+    [priceAlerts]
+  );
+
+  const togglePriceAlert = useCallback(
+    (params: {
+      productId: string;
+      productName: string;
+      variantId?: string;
+      watchedPrice: number;
+    }) => {
+      const { next, enabled } = togglePriceAlertEntry(priceAlerts, params);
+      setPriceAlerts(next);
+      if (enabled) {
+        showToast('تم تفعيل تنبيه انخفاض السعر لهذا المنتج');
+      } else {
+        showToast('تم إلغاء تنبيه انخفاض السعر');
+      }
+    },
+    [priceAlerts, showToast]
+  );
+
+  const dismissPriceDrop = useCallback((productId: string, currentPrice: number) => {
+    setPriceAlerts((prev) =>
+      prev.map((entry) =>
+        entry.productId === productId
+          ? { ...entry, dismissedPrice: Math.round(currentPrice) }
+          : entry
+      )
+    );
+  }, []);
+
   const reorderOrder = useCallback(
     (order: FirestoreOrderDoc) => {
       let addedCount = 0;
@@ -613,6 +750,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         clearCart,
         refreshCartFromServer,
         reorderOrder,
+        favoriteIds,
+        favoritesCount,
+        isFavorite,
+        toggleFavorite,
+        clearFavorites,
+        priceAlerts,
+        priceDrops,
+        getPriceAlert,
+        togglePriceAlert,
+        dismissPriceDrop,
         updateSettings,
       }}
     >

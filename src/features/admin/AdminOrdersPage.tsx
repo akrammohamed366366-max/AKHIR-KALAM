@@ -70,6 +70,7 @@ export const AdminOrdersPage: React.FC = () => {
   const [loadError, setLoadError] = useState<OrderErrorInfo | null>(null);
 
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
+  const [mobileActiveStatus, setMobileActiveStatus] = useState<OrderStatus>('new');
   const [actionBusy, setActionBusy] = useState(false);
   const [actionError, setActionError] = useState<OrderErrorInfo | null>(null);
 
@@ -100,7 +101,7 @@ export const AdminOrdersPage: React.FC = () => {
   const originalTitleRef = useRef(
     typeof document !== 'undefined' && document.title !== NEW_ORDER_ALERT_TITLE
       ? document.title
-      : 'بازار سوايا'
+      : 'AKHIR KALAM'
   );
 
   useEffect(() => {
@@ -161,7 +162,7 @@ export const AdminOrdersPage: React.FC = () => {
                 (typeof document.hasFocus === 'function' && !document.hasFocus());
               if (isTabUnfocused) {
                 if (document.title !== NEW_ORDER_ALERT_TITLE) {
-                  originalTitleRef.current = document.title || 'بازار سوايا';
+                  originalTitleRef.current = document.title || 'AKHIR KALAM';
                 }
                 document.title = NEW_ORDER_ALERT_TITLE;
               }
@@ -467,8 +468,154 @@ export const AdminOrdersPage: React.FC = () => {
         </div>
       </div>
 
-      {/* 5-Column Kanban inside bounded horizontal scroll container */}
-      <div className="w-full overflow-x-auto pb-2">
+      {/* MOBILE TABBED ORDER STATUS VIEW (< md) */}
+      <div className="md:hidden flex flex-col gap-3">
+        <div
+          role="tablist"
+          aria-label="حالات الطلبات"
+          className="flex items-center gap-2 overflow-x-auto pb-1"
+        >
+          {[
+            ...KANBAN_COLUMNS.map((c) => ({ status: c.status as OrderStatus, label: c.title })),
+            { status: 'cancelled' as OrderStatus, label: 'ملغي' },
+          ].map((tab) => {
+            const count = orders.filter((o) => o.status === tab.status).length;
+            const active = mobileActiveStatus === tab.status;
+            return (
+              <button
+                key={tab.status}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setMobileActiveStatus(tab.status)}
+                className={`inline-flex items-center gap-1.5 min-h-11 px-3.5 rounded-md border text-label-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ${
+                  active
+                    ? 'bg-primary text-on-primary border-primary'
+                    : 'bg-surface text-text border-border hover:bg-page'
+                }`}
+              >
+                <span>{tab.label}</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded-sm text-[11px] tabular-nums ${
+                    active ? 'bg-surface/20 text-on-primary' : 'bg-page text-text-muted'
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {(() => {
+          const mobileOrders = orders.filter((o) => o.status === mobileActiveStatus);
+          const { nextStatus, nextLabel } = getNextStatusInfo(mobileActiveStatus);
+          if (mobileOrders.length === 0) {
+            return (
+              <Card className="py-10 text-center text-body-md text-text-muted">
+                لا توجد طلبات في حالة «{STATUS_LABEL[mobileActiveStatus]}»
+              </Card>
+            );
+          }
+
+          return (
+            <div className="flex flex-col gap-3">
+              {mobileOrders.map((order) => {
+                const itemCount = order.items.reduce((s, i) => s + i.qty, 0);
+                return (
+                  <Card
+                    key={order.id}
+                    onClick={() => {
+                      setSelectedOrderId(order.id);
+                      setActionError(null);
+                    }}
+                    className="flex flex-col gap-3 cursor-pointer active:border-primary"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="text-title-md text-text tabular-nums">
+                          #{order.orderNumber}
+                        </span>
+                        <StatusBadge status={order.status} />
+                      </div>
+                      <span className="text-body-sm text-text-muted">
+                        {formatRelativeTimeArabic(order.createdAt)}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="text-body-md font-bold text-text truncate">
+                          {order.customer.name}
+                        </div>
+                        <div className="text-body-sm text-text-muted">
+                          {order.shipping.zoneName} • {itemCount} صنف
+                        </div>
+                      </div>
+                      <div className="text-left shrink-0">
+                        <div className="text-title-md font-bold text-primary tabular-nums">
+                          {formatPrice(order.total)}
+                        </div>
+                        <div className="text-[11px] text-text-muted">
+                          {order.paymentStatus === 'paid' ? (
+                            <span className="text-olive font-bold">تم التحصيل</span>
+                          ) : (
+                            'كاش عند الاستلام'
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {order.cancelReason && (
+                      <div className="text-body-sm text-status-cancelled-text bg-status-cancelled-bg px-3 py-1.5 rounded-sm">
+                        السبب: {order.cancelReason}
+                      </div>
+                    )}
+
+                    <div className="flex items-center gap-2 pt-1 border-t border-border">
+                      <a
+                        href={`tel:${order.customer.phone}`}
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`اتصال بـ ${order.customer.name}`}
+                        className="w-11 h-11 rounded-md border border-border bg-page flex items-center justify-center text-primary shrink-0"
+                      >
+                        <Phone className="w-4 h-4" />
+                      </a>
+                      {canManageOrders && nextStatus && nextLabel ? (
+                        <Button
+                          className="flex-1"
+                          disabled={actionBusy}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void handleAdvance(order, nextStatus);
+                          }}
+                        >
+                          نقل إلى: {nextLabel}
+                        </Button>
+                      ) : (
+                        <Button
+                          variant="secondary"
+                          className="flex-1"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedOrderId(order.id);
+                            setActionError(null);
+                          }}
+                        >
+                          عرض التفاصيل
+                        </Button>
+                      )}
+                    </div>
+                  </Card>
+                );
+              })}
+            </div>
+          );
+        })()}
+      </div>
+
+      {/* DESKTOP 5-Column Kanban inside bounded horizontal scroll container (>= md) */}
+      <div className="hidden md:block w-full overflow-x-auto pb-2">
         <div className="grid grid-cols-[repeat(5,minmax(280px,1fr))] gap-4">
           {KANBAN_COLUMNS.map((col) => {
             const colOrders = orders.filter((o) => o.status === col.status);
@@ -479,7 +626,7 @@ export const AdminOrdersPage: React.FC = () => {
               >
                 <div className="flex items-center justify-between border-b border-border pb-2">
                   <span className="text-label-md text-text">{col.title}</span>
-                  <span className="px-2 py-0.5 rounded-sm bg-page border border-border text-label-sm text-text-muted">
+                  <span className="px-2 py-0.5 rounded-sm bg-page border border-border text-label-sm text-text-muted tabular-nums">
                     {colOrders.length}
                   </span>
                 </div>
@@ -497,7 +644,7 @@ export const AdminOrdersPage: React.FC = () => {
                         className="p-3 rounded-md border border-border bg-page hover:border-primary transition-colors duration-150 cursor-pointer flex flex-col gap-2"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-label-md text-text">#{order.orderNumber}</span>
+                          <span className="text-label-md text-text tabular-nums">#{order.orderNumber}</span>
                           <span className="text-body-sm text-text-muted">
                             {formatRelativeTimeArabic(order.createdAt)}
                           </span>
@@ -506,8 +653,8 @@ export const AdminOrdersPage: React.FC = () => {
                           {order.customer.name}
                         </div>
                         <div className="flex items-center justify-between text-body-sm">
-                          <span className="text-text-muted">{itemCount} صنف</span>
-                          <span className="font-bold text-primary">{formatPrice(order.total)}</span>
+                          <span className="text-text-muted tabular-nums">{itemCount} صنف</span>
+                          <span className="font-bold text-primary tabular-nums">{formatPrice(order.total)}</span>
                         </div>
                         <div className="flex items-center justify-between text-body-sm text-text-muted">
                           <span>كاش عند الاستلام</span>
@@ -539,9 +686,9 @@ export const AdminOrdersPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Cancelled Orders Summary */}
+      {/* Desktop Cancelled Orders Summary */}
       {cancelledOrders.length > 0 && (
-        <Card className="flex flex-col gap-3">
+        <Card className="hidden md:flex flex-col gap-3">
           <h2 className="text-title-md text-text">الطلبات الملغاة ({cancelledOrders.length})</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-right border-collapse min-w-[520px]">
@@ -563,10 +710,10 @@ export const AdminOrdersPage: React.FC = () => {
                     }}
                     className="border-b border-border last:border-none text-body-md cursor-pointer hover:bg-page"
                   >
-                    <td className="py-2 px-2 font-bold">#{o.orderNumber}</td>
+                    <td className="py-2 px-2 font-bold tabular-nums">#{o.orderNumber}</td>
                     <td className="py-2 px-2">{o.customer.name}</td>
                     <td className="py-2 px-2 text-text-muted">{o.cancelReason || '—'}</td>
-                    <td className="py-2 px-2">{formatPrice(o.total)}</td>
+                    <td className="py-2 px-2 tabular-nums">{formatPrice(o.total)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -585,7 +732,7 @@ export const AdminOrdersPage: React.FC = () => {
           <aside
             dir="rtl"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-surface border-r border-border h-full overflow-y-auto p-6 flex flex-col gap-5"
+            className="w-full max-w-full sm:max-w-md bg-surface border-r border-border h-full overflow-y-auto p-4 sm:p-6 flex flex-col gap-5"
           >
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">

@@ -304,3 +304,35 @@ export interface FirestoreOrderCounterDoc {
   value: number;
   lastOrderId: string;
 }
+
+// ============ Assistant & Maps Types ============
+
+export type AssistantMode = 'general' | 'fast' | 'search' | 'maps';
+
+export interface AssistantWebSource {
+  title: string;
+  uri: string;
+}
+
+export interface AssistantMapReviewSnippet {
+  text: string;
+  uri?: string;
+}
+
+export interface AssistantMapSource {
+  title: string;
+  uri: string;
+  placeId?: string;
+  reviewSnippets: AssistantMapReviewSnippet[];
+}
+
+export interface AssistantMessage {
+  id: string;
+  role: 'user' | 'model';
+  text: string;
+  mode: AssistantMode;
+  webSources?: AssistantWebSource[];
+  mapSources?: AssistantMapSource[];
+  createdAtMs: number;
+}
+

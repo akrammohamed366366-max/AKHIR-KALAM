@@ -6,6 +6,7 @@ import {
   getDocs,
   limit,
   onSnapshot,
+  orderBy,
   query,
   runTransaction,
   serverTimestamp,
@@ -14,10 +15,16 @@ import {
   Unsubscribe,
   updateDoc,
   where,
+  writeBatch,
 } from 'firebase/firestore';
 import { db } from './config';
+import { handleFirestoreError, OperationType } from './errors';
 import { removeUndefined } from '../lib/firestoreUtils';
 import {
+  AssistantMapSource,
+  AssistantMessage,
+  AssistantMode,
+  AssistantWebSource,
   FirestoreCategoryDoc,
   FirestoreOrderDoc,
   FirestoreOrderItem,
@@ -611,3 +618,97 @@ export async function updateOrderStatusDoc(params: {
     })
   );
 }
+
+// ============ Assistant Chat Messages ============
+
+export function subscribeAssistantMessages(
+  uid: string,
+  onData: (messages: AssistantMessage[]) => void,
+  onError?: (err: Error) => void,
+  maxItems = 50
+): Unsubscribe {
+  const firestore = requireDb();
+  const path = `users/${uid}/assistantMessages`;
+  const q = query(collection(firestore, path), orderBy('createdAt', 'asc'), limit(maxItems));
+
+  return onSnapshot(
+    q,
+    (snap) => {
+      const list: AssistantMessage[] = snap.docs.map((d) => {
+        const data = d.data() as {
+          role?: 'user' | 'model';
+          text?: string;
+          mode?: AssistantMode;
+          webSources?: AssistantWebSource[];
+          mapSources?: AssistantMapSource[];
+          createdAt?: Timestamp | null;
+        };
+        return {
+          id: d.id,
+          role: data.role === 'model' ? 'model' : 'user',
+          text: typeof data.text === 'string' ? data.text : '',
+          mode: data.mode ?? 'general',
+          webSources: Array.isArray(data.webSources) ? data.webSources : undefined,
+          mapSources: Array.isArray(data.mapSources) ? data.mapSources : undefined,
+          createdAtMs: data.createdAt?.toMillis ? data.createdAt.toMillis() : Date.now(),
+        };
+      });
+      onData(list);
+    },
+    (err) => {
+      if (onError) {
+        onError(err);
+      } else {
+        handleFirestoreError(err, OperationType.LIST, path);
+      }
+    }
+  );
+}
+
+export async function appendAssistantMessage(
+  uid: string,
+  payload: {
+    role: 'user' | 'model';
+    text: string;
+    mode: AssistantMode;
+    webSources?: AssistantWebSource[];
+    mapSources?: AssistantMapSource[];
+  }
+): Promise<string> {
+  const firestore = requireDb();
+  const path = `users/${uid}/assistantMessages`;
+  const ref = doc(collection(firestore, path));
+
+  try {
+    await setDoc(
+      ref,
+      removeUndefined({
+        role: payload.role,
+        text: payload.text.slice(0, 8000),
+        mode: payload.mode,
+        webSources: payload.webSources && payload.webSources.length > 0 ? payload.webSources : undefined,
+        mapSources: payload.mapSources && payload.mapSources.length > 0 ? payload.mapSources : undefined,
+        createdAt: serverTimestamp(),
+      })
+    );
+    return ref.id;
+  } catch (err) {
+    handleFirestoreError(err, OperationType.CREATE, `${path}/${ref.id}`);
+  }
+}
+
+export async function clearAssistantMessages(uid: string): Promise<void> {
+  const firestore = requireDb();
+  const path = `users/${uid}/assistantMessages`;
+
+  try {
+    const snap = await getDocs(query(collection(firestore, path), limit(100)));
+    if (snap.empty) return;
+    const batch = writeBatch(firestore);
+    snap.docs.forEach((d) => batch.delete(d.ref));
+    await batch.commit();
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, path);
+  }
+}
+

@@ -2,7 +2,9 @@ import { FirebaseApp, getApp, getApps, initializeApp } from 'firebase/app';
 import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
 import { Auth, getAuth } from 'firebase/auth';
 import {
+  doc,
   Firestore,
+  getDocFromServer,
   getFirestore,
   initializeFirestore,
   persistentLocalCache,
@@ -49,6 +51,16 @@ let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
 let db: Firestore | null = null;
 
+async function testConnection(firestore: Firestore): Promise<void> {
+  try {
+    await getDocFromServer(doc(firestore, 'test', 'connection'));
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('the client is offline')) {
+      console.error('Please check your Firebase configuration.');
+    }
+  }
+}
+
 if (!isFirebaseConfigured) {
   console.warn('إعدادات Firebase ناقصة');
 } else {
@@ -87,6 +99,10 @@ if (!isFirebaseConfigured) {
     });
   } catch {
     db = getFirestore(app);
+  }
+
+  if (typeof window !== 'undefined' && db) {
+    void testConnection(db);
   }
 }
 

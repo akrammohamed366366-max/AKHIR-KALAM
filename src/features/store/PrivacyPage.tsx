@@ -21,9 +21,24 @@ export const PrivacyPage: React.FC = () => {
           </p>
         </div>
         <div className="flex flex-col gap-2">
-          <h2 className="text-title-md">حفظ العناوين</h2>
+          <h2 className="text-title-md">حفظ العناوين والموقع الجغرافي</h2>
           <p className="text-text-muted">
-            يمكنك تعديل أو حذف بياناتك وعناوينك المحفوظة في أي وقت من صفحة حسابك.
+            يمكنك تعديل أو حذف بياناتك وعناوينك المحفوظة في أي وقت من صفحة حسابك. لا يتم الوصول إلى موقعك الجغرافي (GPS) إلا عند ضغطك صراحة على زر تحديد الموقع، ويمكنك إلغاء الإذن من إعدادات المتصفح في أي وقت.
+          </p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <h2 className="text-title-md">سياسة خصوصية جوجل</h2>
+          <p className="text-text-muted">
+            عند استخدام الخرائط أو اقتراحات العناوين أو البحث الجغرافي عبر المساعد، تنطبق{' '}
+            <a
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noreferrer"
+              className="text-primary underline"
+            >
+              سياسة خصوصية Google
+            </a>
+            .
           </p>
         </div>
       </Card>

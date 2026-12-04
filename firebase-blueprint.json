@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "Settings": {
+      "title": "Store Settings",
+      "description": "Global storefront settings including store name, shipping zones, and ordering availability.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "address": { "type": "string" },
+        "isOrderingOpen": { "type": "boolean" },
+        "closedMessage": { "type": "string" },
+        "minOrder": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "paymentMethods": { "type": "object" },
+        "shippingZones": { "type": "object" }
+      },
+      "required": ["storeName", "isOrderingOpen", "minOrder", "paymentMethods", "shippingZones"]
+    },
+    "Category": {
+      "title": "Product Category",
+      "description": "Storefront handmade craft category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "active"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Handmade craft product with variants, gallery images, and inline star ratings.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "description": { "type": "string" },
+        "images": { "type": "array" },
+        "variants": { "type": "array" },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "ratings": { "type": "object" },
+        "ratingAverage": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "categoryId", "images", "variants", "active", "updatedAt"]
+    },
+    "User": {
+      "title": "Customer Profile",
+      "description": "Registered customer profile and saved delivery addresses.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "addresses": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" },
+        "lastOrderAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email"]
+    },
+    "AssistantMessage": {
+      "title": "Assistant Chat Message",
+      "description": "Persistent multi-turn Gemini assistant conversation turn scoped to a signed-in user.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "mode": { "type": "string", "enum": ["general", "fast", "search", "maps"] },
+        "webSources": { "type": "array" },
+        "mapSources": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "text", "mode", "createdAt"]
+    },
+    "StaffMember": {
+      "title": "Staff Member",
+      "description": "Store staff or admin member permissions.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "staff"] },
+        "preset": { "type": "string" },
+        "permissions": { "type": "object" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "role", "permissions", "active"]
+    },
+    "Order": {
+      "title": "Customer or Manual Order",
+      "description": "COD order document with shipping zone, address, items, and status timeline.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "number" },
+        "ownerId": { "type": "string" },
+        "source": { "type": "string", "enum": ["web", "manual"] },
+        "customer": { "type": "object" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "total": { "type": "number" },
+        "shipping": { "type": "object" },
+        "notes": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["cod"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "paid"] },
+        "status": {
+          "type": "string",
+          "enum": ["new", "confirmed", "packed", "shipped", "delivered", "cancelled"]
+        },
+        "statusLog": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "source",
+        "customer",
+        "items",
+        "subtotal",
+        "shippingFee",
+        "total",
+        "shipping",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "statusLog",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderCounter": {
+      "title": "Order Counter",
+      "description": "Atomic sequential order number counter.",
+      "type": "object",
+      "properties": {
+        "value": { "type": "number" },
+        "lastOrderId": { "type": "string" }
+      },
+      "required": ["value", "lastOrderId"]
+    }
+  },
+  "firestore": {
+    "/settings/{doc}": {
+      "schema": { "$ref": "#/entities/Settings" },
+      "description": "Public storefront configuration."
+    },
+    "/categories/{id}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Storefront product categories."
+    },
+    "/products/{id}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Storefront handmade craft catalog."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private customer profile documents."
+    },
+    "/users/{uid}/assistantMessages/{msgId}": {
+      "schema": { "$ref": "#/entities/AssistantMessage" },
+      "description": "User-scoped multi-turn Gemini assistant messages."
+    },
+    "/staff/{uid}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Staff RBAC documents."
+    },
+    "/orders/{id}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer and manual orders."
+    },
+    "/counters/{doc}": {
+      "schema": { "$ref": "#/entities/OrderCounter" },
+      "description": "Atomic order number counter."
+    }
+  }
+}
