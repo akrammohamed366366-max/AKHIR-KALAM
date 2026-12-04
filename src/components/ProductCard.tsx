@@ -2,7 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { FirestoreProductDoc } from '../types';
 import { formatPriceRange } from '../lib/format';
+import { getProductRatingSummary } from '../lib/ratings';
 import { useStore } from '../hooks/useStore';
+import { ProductRatingBadge } from './ProductRating';
 import { Button, ImageWithFallback } from './ui';
 
 export interface ProductCardProps {
@@ -16,6 +18,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const isSingleVariant = product.variants.length === 1;
   const singleVariant = isSingleVariant ? product.variants[0] : null;
   const isOutOfStock = product.variants.every((v) => v.stock <= 0);
+  const ratingSummary = getProductRatingSummary(product);
 
   return (
     <article className="bg-surface border border-border rounded-md overflow-hidden flex flex-col">
@@ -39,7 +42,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           >
             {product.name}
           </Link>
-          <div className="text-label-md text-primary">{priceText}</div>
+          <div className="flex items-center justify-between gap-2">
+            <div className="text-label-md text-primary">{priceText}</div>
+            <ProductRatingBadge
+              average={ratingSummary.average}
+              count={ratingSummary.count}
+              compact
+            />
+          </div>
         </div>
 
         {isSingleVariant && singleVariant ? (

@@ -49,6 +49,21 @@ service cloud.firestore {
         && request.resource.data.images is list && request.resource.data.images.size() <= 8
         && request.resource.data.variants is list
         && request.resource.data.variants.size() >= 1 && request.resource.data.variants.size() <= 40;
+      allow update: if realUser()
+        && resource.data.active == true
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['ratings', 'ratingAverage', 'ratingCount'])
+        && request.resource.data.ratings is map
+        && request.resource.data.ratings.diff(resource.data.get('ratings', {})).affectedKeys()
+             .hasOnly([request.auth.uid])
+        && request.resource.data.ratings[request.auth.uid] is int
+        && request.resource.data.ratings[request.auth.uid] >= 1
+        && request.resource.data.ratings[request.auth.uid] <= 5
+        && request.resource.data.ratingCount is int
+        && request.resource.data.ratingCount == request.resource.data.ratings.size()
+        && request.resource.data.ratingAverage is number
+        && request.resource.data.ratingAverage >= 1
+        && request.resource.data.ratingAverage <= 5;
     }
 
     // ============ customers ============

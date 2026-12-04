@@ -209,6 +209,47 @@ export async function deleteProductDoc(id: string): Promise<void> {
   await deleteDoc(doc(firestore, 'products', id));
 }
 
+export async function submitProductRating(params: {
+  productId: string;
+  uid: string;
+  stars: number;
+}): Promise<{ ratings: Record<string, number>; ratingAverage: number; ratingCount: number }> {
+  const firestore = requireDb();
+  const safeStars = Math.min(5, Math.max(1, Math.round(params.stars)));
+  const productRef = doc(firestore, 'products', params.productId);
+
+  return runTransaction(firestore, async (tx) => {
+    const snap = await tx.get(productRef);
+    if (!snap.exists()) {
+      throw new Error('المنتج غير موجود');
+    }
+
+    const data = snap.data() as Partial<FirestoreProductDoc>;
+    const currentRatings =
+      data.ratings && typeof data.ratings === 'object' ? data.ratings : {};
+    const nextRatings: Record<string, number> = {
+      ...currentRatings,
+      [params.uid]: safeStars,
+    };
+
+    const validValues = Object.values(nextRatings).filter(
+      (v) => typeof v === 'number' && Number.isFinite(v) && v >= 1 && v <= 5
+    );
+    const ratingCount = validValues.length;
+    const sum = validValues.reduce((acc, v) => acc + v, 0);
+    const ratingAverage =
+      ratingCount > 0 ? Math.round((sum / ratingCount) * 10) / 10 : safeStars;
+
+    tx.update(productRef, {
+      ratings: nextRatings,
+      ratingAverage,
+      ratingCount,
+    });
+
+    return { ratings: nextRatings, ratingAverage, ratingCount };
+  });
+}
+
 // ============ Users ============
 
 export async function getUserProfile(uid: string): Promise<FirestoreUserDoc | null> {

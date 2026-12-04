@@ -20,6 +20,7 @@ import { AdminNewOrderPage } from '../features/admin/AdminNewOrderPage';
 import { AdminCatalogPage } from '../features/admin/AdminCatalogPage';
 import { AdminStaffPage } from '../features/admin/AdminStaffPage';
 import { AdminSettingsPage } from '../features/admin/AdminSettingsPage';
+import { AdminActivityPage } from '../features/admin/AdminActivityPage';
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -170,6 +171,14 @@ export const AppRouter: React.FC = () => {
           element={
             <AdminLayout title="الموظفين" adminOnly>
               <AdminStaffPage />
+            </AdminLayout>
+          }
+        />
+        <Route
+          path="/admin/activity"
+          element={
+            <AdminLayout title="سجل العمليات" requiredPermission="reports_view">
+              <AdminActivityPage />
             </AdminLayout>
           }
         />

@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   ChevronDown,
+  History,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -71,6 +72,7 @@ const ADMIN_NAV: AdminNavItem[] = [
   { to: '/admin/new-order', label: 'طلب يدوي', icon: PlusCircle, end: false, permission: 'orders_manage' },
   { to: '/admin/catalog', label: 'المنتجات', icon: Package, end: false, permission: 'catalog_manage' },
   { to: '/admin/staff', label: 'الموظفين', icon: Users, end: false, adminOnly: true },
+  { to: '/admin/activity', label: 'سجل العمليات', icon: History, end: false, permission: 'reports_view' },
   { to: '/admin/settings', label: 'الإعدادات', icon: Settings, end: false, permission: 'settings_manage' },
 ];
 

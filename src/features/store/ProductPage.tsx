@@ -2,12 +2,15 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Minus, Plus } from 'lucide-react';
 import { STORE_NAME } from '../../config';
-import { getProductById } from '../../firebase/db';
+import { getProductById, submitProductRating } from '../../firebase/db';
+import { useAuth } from '../../hooks/useAuth';
 import { useStore } from '../../hooks/useStore';
 import { mapFirestoreError } from '../../lib/firebaseErrors';
 import { colorNameToSwatchToken, formatPrice, formatPriceRange } from '../../lib/format';
+import { getProductRatingSummary } from '../../lib/ratings';
 import { FirestoreProductDoc } from '../../types';
 import { ProductCard } from '../../components/ProductCard';
+import { ProductRatingBadge, ProductRatingBox } from '../../components/ProductRating';
 import {
   Button,
   Card,
@@ -21,12 +24,14 @@ import {
 export const ProductPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { products, categories, settings, catalogLoading, catalogError, addToCart } = useStore();
+  const { firebaseUser } = useAuth();
+  const { products, categories, settings, catalogLoading, catalogError, addToCart, showToast } = useStore();
 
   const productFromStore = products.find((p) => p.id === id);
   const [fallbackProduct, setFallbackProduct] = useState<FirestoreProductDoc | null>(null);
   const [fetchingSingle, setFetchingSingle] = useState(false);
   const [singleError, setSingleError] = useState<string | null>(null);
+  const [ratingBusy, setRatingBusy] = useState(false);
 
   useEffect(() => {
     setFallbackProduct(null);
@@ -255,6 +260,44 @@ export const ProductPage: React.FC = () => {
   };
 
   const isOut = !selectedVariant || stock <= 0;
+  const ratingSummary = getProductRatingSummary(product);
+  const userRating = firebaseUser ? product.ratings?.[firebaseUser.uid] : undefined;
+
+  const handleRateProduct = async (stars: number) => {
+    if (!firebaseUser) {
+      showToast(
+        'سجّل دخولك أولاً لتقييم المنتج',
+        'تسجيل الدخول',
+        `/login?redirect=${encodeURIComponent(`/product/${product.id}`)}`
+      );
+      return;
+    }
+    if (ratingBusy) return;
+    setRatingBusy(true);
+    try {
+      const updated = await submitProductRating({
+        productId: product.id,
+        uid: firebaseUser.uid,
+        stars,
+      });
+      setFallbackProduct((prev) =>
+        prev && prev.id === product.id
+          ? {
+              ...prev,
+              ratings: updated.ratings,
+              ratingAverage: updated.ratingAverage,
+              ratingCount: updated.ratingCount,
+            }
+          : prev
+      );
+      showToast('تم حفظ تقييمك بنجاح');
+    } catch (err) {
+      console.error('Failed to submit product rating:', err);
+      showToast(mapFirestoreError(err, 'تعذر حفظ التقييم حالياً. حاول مرة أخرى.').message);
+    } finally {
+      setRatingBusy(false);
+    }
+  };
 
   return (
     <div className="flex flex-col gap-8">
@@ -282,6 +325,7 @@ export const ProductPage: React.FC = () => {
         <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
             <h1 className="text-headline-lg text-text">{product.name}</h1>
+            <ProductRatingBadge average={ratingSummary.average} count={ratingSummary.count} />
             <div className="text-headline-md text-primary">{priceText}</div>
             {product.description && (
               <p className="text-body-md text-text-muted">{product.description}</p>
@@ -357,6 +401,16 @@ export const ProductPage: React.FC = () => {
               <p className="text-body-md text-text-muted">{product.description}</p>
             </Card>
           )}
+
+          <ProductRatingBox
+            productId={product.id}
+            average={ratingSummary.average}
+            count={ratingSummary.count}
+            userRating={userRating}
+            isSignedIn={Boolean(firebaseUser)}
+            submitting={ratingBusy}
+            onRate={(stars) => void handleRateProduct(stars)}
+          />
         </div>
       </div>
 

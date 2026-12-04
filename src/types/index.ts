@@ -218,6 +218,9 @@ export interface FirestoreProductDoc {
   variants: FirestoreProductVariant[];
   active: boolean;
   featured: boolean;
+  ratings?: Record<string, number>;
+  ratingAverage?: number;
+  ratingCount?: number;
   updatedAt: Timestamp | null;
 }
 
