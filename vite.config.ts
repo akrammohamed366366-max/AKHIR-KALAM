@@ -4,9 +4,17 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ command }) => {
+  const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1];
+  const isUserRootRepo = repoName?.toLowerCase().endsWith('.github.io');
+  const buildBase = repoName
+    ? isUserRootRepo
+      ? '/'
+      : `/${repoName}/`
+    : '/akhir-kalam/';
+
   return {
-    base: './',
+    base: command === 'serve' ? '/' : buildBase,
     plugins: [
       react(),
       tailwindcss(),
