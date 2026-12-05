@@ -37,7 +37,7 @@ export const HANDMADE_PRODUCTS_SEED: Array<
     categoryId: 'cat_handmade_bags',
     description:
       'حقيبة يد مصنوعة بالكامل يدويًا من خيوط الرافيا الطبيعية بمقابض مضفرة متينة وبطانة قطنية داخلية، مناسبة للاستخدام اليومي والخروجات الصيفية.',
-    images: ['/src/assets/images/crochet_raffia_bag_1795869016162.jpg'],
+    images: ['./src/assets/images/crochet_raffia_bag_1795869016162.jpg'],
     variants: [
       {
         id: 'v_crochet_beige_m',
@@ -65,7 +65,7 @@ export const HANDMADE_PRODUCTS_SEED: Array<
     categoryId: 'cat_handmade_bags',
     description:
       'حقيبة كروس من الجلد البقري الطبيعي المدبوغ نباتيًا، مخيطة بغرز يدوية متينة مع إبزيم نحاسي عتيق وحزام قابل للتعديل.',
-    images: ['/src/assets/images/handmade_leather_bag_1795869016771.jpg'],
+    images: ['./src/assets/images/handmade_leather_bag_1795869016771.jpg'],
     variants: [
       {
         id: 'v_leather_brown',
@@ -93,7 +93,7 @@ export const HANDMADE_PRODUCTS_SEED: Array<
     categoryId: 'cat_handmade_decor',
     description:
       'قطعة ديكور حائطية محبوكة يدويًا بعقد المكرمية الكلاسيكية من خيوط القطن المصري 100% معلقة على فرع خشب طبيعي معالج.',
-    images: ['/src/assets/images/macrame_wall_hanging_1795869016990.jpg'],
+    images: ['./src/assets/images/macrame_wall_hanging_1795869016990.jpg'],
     variants: [
       {
         id: 'v_macrame_60',
@@ -121,7 +121,7 @@ export const HANDMADE_PRODUCTS_SEED: Array<
     categoryId: 'cat_handmade_pottery',
     description:
       'كوبان مشكّلان على عجلة الفخار ومزجّجان يدويًا بألوان ترابية دافئة، آمنان للمشروبات الساخنة والاستخدام اليومي.',
-    images: ['/src/assets/images/ceramic_mug_set_1795869017870.jpg'],
+    images: ['./src/assets/images/ceramic_mug_set_1795869017870.jpg'],
     variants: [
       {
         id: 'v_mugs_olive',
@@ -149,7 +149,7 @@ export const HANDMADE_PRODUCTS_SEED: Array<
     categoryId: 'cat_handmade_pottery',
     description:
       'فازة مصنوعة من طين الفخار الطبيعي ومخبوزة بدرجة حرارة عالية بملمس محزز يدويًا يبرز الطابع التراثي الأصيل.',
-    images: ['/src/assets/images/terracotta_ceramic_vase_1795869018551.jpg'],
+    images: ['./src/assets/images/terracotta_ceramic_vase_1795869018551.jpg'],
     variants: [
       {
         id: 'v_vase_terracotta',
@@ -169,7 +169,7 @@ export const HANDMADE_PRODUCTS_SEED: Array<
     categoryId: 'cat_handmade_textiles',
     description:
       'شال من الكتان الطبيعي الخالص مزين بتطريز يدوي هندسي بخيوط القطن الزيتونية والطوبية، خفيف وناعم ومناسب لجميع الفصول.',
-    images: ['/src/assets/images/embroidered_linen_shawl_1795869017866.jpg'],
+    images: ['./src/assets/images/embroidered_linen_shawl_1795869017866.jpg'],
     variants: [
       {
         id: 'v_shawl_beige',

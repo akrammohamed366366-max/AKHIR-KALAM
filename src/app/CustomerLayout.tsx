@@ -19,6 +19,7 @@ import { useAuth } from '../hooks/useAuth';
 import { usePermissions } from '../hooks/usePermissions';
 import { useStore } from '../hooks/useStore';
 import { formatPrice } from '../lib/format';
+import { prefetchRoute } from '../lib/prefetch';
 import { AssistantDrawer } from '../components/AssistantDrawer';
 import { SearchBar } from '../components/SearchBar';
 import { Toast } from '../components/ui';
@@ -138,6 +139,8 @@ export const CustomerLayout: React.FC<CustomerLayoutProps> = ({
                 </NavLink>
                 <NavLink
                   to="/shop"
+                  onMouseEnter={() => prefetchRoute('/shop')}
+                  onFocus={() => prefetchRoute('/shop')}
                   className={({ isActive }) =>
                     `whitespace-nowrap shrink-0 transition-colors duration-150 ${
                       isActive ? 'text-primary font-bold' : 'text-text-muted hover:text-text'
@@ -148,6 +151,8 @@ export const CustomerLayout: React.FC<CustomerLayoutProps> = ({
                 </NavLink>
                 <NavLink
                   to="/locations"
+                  onMouseEnter={() => prefetchRoute('/locations')}
+                  onFocus={() => prefetchRoute('/locations')}
                   className={({ isActive }) =>
                     `whitespace-nowrap shrink-0 transition-colors duration-150 ${
                       isActive ? 'text-primary font-bold' : 'text-text-muted hover:text-text'
@@ -159,6 +164,8 @@ export const CustomerLayout: React.FC<CustomerLayoutProps> = ({
                 {firebaseUser && (
                   <NavLink
                     to="/orders"
+                    onMouseEnter={() => prefetchRoute('/orders')}
+                    onFocus={() => prefetchRoute('/orders')}
                     className={({ isActive }) =>
                       `hidden lg:inline-block whitespace-nowrap shrink-0 transition-colors duration-150 ${
                         isActive ? 'text-primary font-bold' : 'text-text-muted hover:text-text'
@@ -258,6 +265,8 @@ export const CustomerLayout: React.FC<CustomerLayoutProps> = ({
 
             <Link
               to="/favorites"
+              onMouseEnter={() => prefetchRoute('/favorites')}
+              onFocus={() => prefetchRoute('/favorites')}
               aria-label="قائمة المفضلة"
               className="relative inline-flex items-center gap-1.5 min-h-11 px-3 rounded-md border border-border text-body-sm font-bold text-text hover:bg-page transition-colors duration-150 whitespace-nowrap shrink-0"
             >
@@ -276,6 +285,8 @@ export const CustomerLayout: React.FC<CustomerLayoutProps> = ({
 
             <Link
               to="/cart"
+              onMouseEnter={() => prefetchRoute('/cart')}
+              onFocus={() => prefetchRoute('/cart')}
               aria-label="سلة التسوق"
               className="relative inline-flex items-center gap-1.5 min-h-11 px-3.5 rounded-md bg-primary text-on-primary text-body-sm font-bold hover:bg-primary-hover transition-colors duration-150 whitespace-nowrap shrink-0"
             >
@@ -483,6 +494,7 @@ export const CustomerLayout: React.FC<CustomerLayoutProps> = ({
           </NavLink>
           <NavLink
             to="/shop"
+            onTouchStart={() => prefetchRoute('/shop')}
             className={({ isActive }) =>
               `flex flex-col items-center justify-center gap-0.5 text-[11px] transition-colors duration-150 ${
                 isActive ? 'text-primary font-bold' : 'text-text-muted'
@@ -494,6 +506,7 @@ export const CustomerLayout: React.FC<CustomerLayoutProps> = ({
           </NavLink>
           <NavLink
             to="/favorites"
+            onTouchStart={() => prefetchRoute('/favorites')}
             className={({ isActive }) =>
               `flex flex-col items-center justify-center gap-0.5 text-[11px] transition-colors duration-150 ${
                 isActive ? 'text-primary font-bold' : 'text-text-muted'
@@ -512,6 +525,7 @@ export const CustomerLayout: React.FC<CustomerLayoutProps> = ({
           </NavLink>
           <NavLink
             to="/cart"
+            onTouchStart={() => prefetchRoute('/cart')}
             className={({ isActive }) =>
               `flex flex-col items-center justify-center gap-0.5 text-[11px] transition-colors duration-150 ${
                 isActive ? 'text-primary font-bold' : 'text-text-muted'
@@ -530,6 +544,7 @@ export const CustomerLayout: React.FC<CustomerLayoutProps> = ({
           </NavLink>
           <NavLink
             to={firebaseUser ? '/account' : '/login'}
+            onTouchStart={() => prefetchRoute(firebaseUser ? '/account' : '/login')}
             className={({ isActive }) =>
               `flex flex-col items-center justify-center gap-0.5 text-[11px] transition-colors duration-150 ${
                 isActive ? 'text-primary font-bold' : 'text-text-muted'

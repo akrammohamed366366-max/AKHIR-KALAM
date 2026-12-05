@@ -7,7 +7,9 @@ import {
   getDocFromServer,
   getFirestore,
   initializeFirestore,
+  memoryLocalCache,
   persistentLocalCache,
+  persistentMultipleTabManager,
 } from 'firebase/firestore';
 import { firebaseConfig as fallbackConfig } from '../lib/firebaseConfig';
 
@@ -51,7 +53,58 @@ let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
 let db: Firestore | null = null;
 
+function createFirestoreInstance(firebaseApp: FirebaseApp): Firestore {
+  const rawDatabaseId = import.meta.env.VITE_FIREBASE_DATABASE_ID?.trim();
+  const databaseId =
+    rawDatabaseId && isConfiguredValue(rawDatabaseId) ? rawDatabaseId : undefined;
+  const transportAndSerialization = {
+    experimentalForceLongPolling: true,
+    ignoreUndefinedProperties: true,
+  };
+
+  try {
+    return databaseId
+      ? initializeFirestore(
+          firebaseApp,
+          {
+            ...transportAndSerialization,
+            localCache: persistentLocalCache({
+              tabManager: persistentMultipleTabManager(),
+            }),
+          },
+          databaseId
+        )
+      : initializeFirestore(firebaseApp, {
+          ...transportAndSerialization,
+          localCache: persistentLocalCache({
+            tabManager: persistentMultipleTabManager(),
+          }),
+        });
+  } catch {
+    try {
+      return databaseId
+        ? initializeFirestore(
+            firebaseApp,
+            {
+              ...transportAndSerialization,
+              localCache: memoryLocalCache(),
+            },
+            databaseId
+          )
+        : initializeFirestore(firebaseApp, {
+            ...transportAndSerialization,
+            localCache: memoryLocalCache(),
+          });
+    } catch {
+      return databaseId ? getFirestore(firebaseApp, databaseId) : getFirestore(firebaseApp);
+    }
+  }
+}
+
 async function testConnection(firestore: Firestore): Promise<void> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return;
+  }
   try {
     await getDocFromServer(doc(firestore, 'test', 'connection'));
   } catch (error) {
@@ -92,14 +145,7 @@ if (!isFirebaseConfigured) {
   }
 
   auth = getAuth(app);
-  try {
-    db = initializeFirestore(app, {
-      localCache: persistentLocalCache(),
-      ignoreUndefinedProperties: true,
-    });
-  } catch {
-    db = getFirestore(app);
-  }
+  db = createFirestoreInstance(app);
 
   if (typeof window !== 'undefined' && db) {
     void testConnection(db);

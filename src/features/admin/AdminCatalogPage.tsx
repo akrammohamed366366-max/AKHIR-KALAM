@@ -13,6 +13,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { seedHandmadeCatalog } from '../../data/handmadeCatalogSeed';
+import { resolveAssetUrl } from '../../lib/assetUrl';
 import { db } from '../../firebase/config';
 import {
   createProductId,
@@ -74,7 +75,11 @@ function isValidProductImagePath(trimmed: string): boolean {
   return (
     trimmed.startsWith('https://') ||
     trimmed.startsWith('/src/assets/') ||
-    trimmed.startsWith('/assets/')
+    trimmed.startsWith('./src/assets/') ||
+    trimmed.startsWith('src/assets/') ||
+    trimmed.startsWith('/assets/') ||
+    trimmed.startsWith('./assets/') ||
+    trimmed.startsWith('assets/')
   );
 }
 
@@ -1038,7 +1043,7 @@ export const AdminCatalogPage: React.FC = () => {
                             <div className="flex items-center gap-3">
                               <div className="w-12 h-14 rounded-sm overflow-hidden border border-border bg-surface-placeholder shrink-0 flex items-center justify-center">
                                 <img
-                                  src={info.trimmed}
+                                  src={resolveAssetUrl(info.trimmed)}
                                   alt={`معاينة صورة ${idx + 1}`}
                                   referrerPolicy="no-referrer"
                                   loading="lazy"

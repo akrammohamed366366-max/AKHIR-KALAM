@@ -1,74 +1,75 @@
 import React, { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Skeleton } from '../components/ui';
 import { CustomerLayout } from './CustomerLayout';
 import { AdminLayout } from './AdminLayout';
 import { HomePage } from '../features/store/HomePage';
+import { prefetchCriticalStorefrontRoutes, routeLoaders } from '../lib/prefetch';
 
 // Lazy-loaded Storefront Pages
 const ShopPage = lazy(() =>
-  import('../features/store/ShopPage').then((m) => ({ default: m.ShopPage }))
+  routeLoaders.shop().then((m) => ({ default: m.ShopPage }))
 );
 const ProductPage = lazy(() =>
-  import('../features/store/ProductPage').then((m) => ({ default: m.ProductPage }))
+  routeLoaders.product().then((m) => ({ default: m.ProductPage }))
 );
 const CartPage = lazy(() =>
-  import('../features/store/CartPage').then((m) => ({ default: m.CartPage }))
+  routeLoaders.cart().then((m) => ({ default: m.CartPage }))
 );
 const FavoritesPage = lazy(() =>
-  import('../features/store/FavoritesPage').then((m) => ({ default: m.FavoritesPage }))
+  routeLoaders.favorites().then((m) => ({ default: m.FavoritesPage }))
 );
 const CheckoutPage = lazy(() =>
-  import('../features/store/CheckoutPage').then((m) => ({ default: m.CheckoutPage }))
+  routeLoaders.checkout().then((m) => ({ default: m.CheckoutPage }))
 );
 const OrderTrackPage = lazy(() =>
-  import('../features/store/OrderTrackPage').then((m) => ({ default: m.OrderTrackPage }))
+  routeLoaders.orderTrack().then((m) => ({ default: m.OrderTrackPage }))
 );
 const TermsPage = lazy(() =>
-  import('../features/store/TermsPage').then((m) => ({ default: m.TermsPage }))
+  routeLoaders.terms().then((m) => ({ default: m.TermsPage }))
 );
 const PrivacyPage = lazy(() =>
-  import('../features/store/PrivacyPage').then((m) => ({ default: m.PrivacyPage }))
+  routeLoaders.privacy().then((m) => ({ default: m.PrivacyPage }))
 );
 const StoreLocatorPage = lazy(() =>
-  import('../features/store/StoreLocatorPage').then((m) => ({ default: m.StoreLocatorPage }))
+  routeLoaders.locations().then((m) => ({ default: m.StoreLocatorPage }))
 );
 const NotFoundPage = lazy(() =>
-  import('../features/store/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+  routeLoaders.notFound().then((m) => ({ default: m.NotFoundPage }))
 );
 
 // Lazy-loaded Auth & Account Pages
 const LoginPage = lazy(() =>
-  import('../features/auth/LoginPage').then((m) => ({ default: m.LoginPage }))
+  routeLoaders.login().then((m) => ({ default: m.LoginPage }))
 );
 const AccountPage = lazy(() =>
-  import('../features/account/AccountPage').then((m) => ({ default: m.AccountPage }))
+  routeLoaders.account().then((m) => ({ default: m.AccountPage }))
 );
 const OrdersPage = lazy(() =>
-  import('../features/account/OrdersPage').then((m) => ({ default: m.OrdersPage }))
+  routeLoaders.orders().then((m) => ({ default: m.OrdersPage }))
 );
 
 // Lazy-loaded Admin Pages
 const AdminOverviewPage = lazy(() =>
-  import('../features/admin/AdminOverviewPage').then((m) => ({ default: m.AdminOverviewPage }))
+  routeLoaders.adminOverview().then((m) => ({ default: m.AdminOverviewPage }))
 );
 const AdminOrdersPage = lazy(() =>
-  import('../features/admin/AdminOrdersPage').then((m) => ({ default: m.AdminOrdersPage }))
+  routeLoaders.adminOrders().then((m) => ({ default: m.AdminOrdersPage }))
 );
 const AdminNewOrderPage = lazy(() =>
-  import('../features/admin/AdminNewOrderPage').then((m) => ({ default: m.AdminNewOrderPage }))
+  routeLoaders.adminNewOrder().then((m) => ({ default: m.AdminNewOrderPage }))
 );
 const AdminCatalogPage = lazy(() =>
-  import('../features/admin/AdminCatalogPage').then((m) => ({ default: m.AdminCatalogPage }))
+  routeLoaders.adminCatalog().then((m) => ({ default: m.AdminCatalogPage }))
 );
 const AdminStaffPage = lazy(() =>
-  import('../features/admin/AdminStaffPage').then((m) => ({ default: m.AdminStaffPage }))
+  routeLoaders.adminStaff().then((m) => ({ default: m.AdminStaffPage }))
 );
 const AdminSettingsPage = lazy(() =>
-  import('../features/admin/AdminSettingsPage').then((m) => ({ default: m.AdminSettingsPage }))
+  routeLoaders.adminSettings().then((m) => ({ default: m.AdminSettingsPage }))
 );
 const AdminActivityPage = lazy(() =>
-  import('../features/admin/AdminActivityPage').then((m) => ({ default: m.AdminActivityPage }))
+  routeLoaders.adminActivity().then((m) => ({ default: m.AdminActivityPage }))
 );
 
 type FallbackVariant = 'catalog' | 'product' | 'orders' | 'default';
@@ -153,8 +154,10 @@ const ScrollToTop: React.FC = () => {
 };
 
 export const AppRouter: React.FC = () => {
+  useEffect(() => prefetchCriticalStorefrontRoutes(), []);
+
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ScrollToTop />
       <Routes>
         {/* Customer Storefront Routes */}
@@ -381,6 +384,6 @@ export const AppRouter: React.FC = () => {
           }
         />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 };

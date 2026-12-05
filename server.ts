@@ -203,9 +203,19 @@ function extractGroundingSources(response: unknown): {
   return { webSources, mapSources };
 }
 
+const IMMUTABLE_CACHE_CONTROL = 'public, max-age=31536000, immutable';
+const MEDIA_CACHE_CONTROL = 'public, max-age=604800, stale-while-revalidate=86400';
+const DEV_IMAGE_CACHE_CONTROL = 'public, max-age=3600';
+const HTML_CACHE_CONTROL = 'no-cache, must-revalidate';
+
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
+
+  app.use('/api', (_req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+  });
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
@@ -316,6 +326,10 @@ async function startServer() {
   });
 
   if (process.env.NODE_ENV !== 'production') {
+    app.use('/src/assets/images', (_req, res, next) => {
+      res.setHeader('Cache-Control', DEV_IMAGE_CACHE_CONTROL);
+      next();
+    });
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -324,10 +338,41 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    const hashedAssetsDir = path.join(distDir, 'assets');
+
+    if (fs.existsSync(hashedAssetsDir)) {
+      app.use(
+        '/assets',
+        express.static(hashedAssetsDir, {
+          etag: true,
+          lastModified: true,
+          immutable: true,
+          maxAge: '365d',
+          setHeaders: (res) => {
+            res.setHeader('Cache-Control', IMMUTABLE_CACHE_CONTROL);
+          },
+        })
+      );
+    }
+
+    app.use(
+      express.static(distDir, {
+        etag: true,
+        lastModified: true,
+        setHeaders: (res, filePath) => {
+          if (filePath.endsWith('.html')) {
+            res.setHeader('Cache-Control', HTML_CACHE_CONTROL);
+          } else if (/\.(jpg|jpeg|png|webp|avif|svg|gif|ico|woff|woff2)$/i.test(filePath)) {
+            res.setHeader('Cache-Control', MEDIA_CACHE_CONTROL);
+          }
+        },
+      })
+    );
+
     app.get('*', (_req, res) => {
       const indexPath = path.join(distDir, 'index.html');
       if (fs.existsSync(indexPath)) {
+        res.setHeader('Cache-Control', HTML_CACHE_CONTROL);
         res.sendFile(indexPath);
       } else {
         res.status(404).send('Build output not found.');

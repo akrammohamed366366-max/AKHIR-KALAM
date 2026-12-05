@@ -5,6 +5,7 @@ import { STORE_NAME } from '../../config';
 import { getProductById, submitProductRating } from '../../firebase/db';
 import { useAuth } from '../../hooks/useAuth';
 import { useStore } from '../../hooks/useStore';
+import { resolveAssetUrl } from '../../lib/assetUrl';
 import { mapFirestoreError } from '../../lib/firebaseErrors';
 import { colorNameToSwatchToken, formatPrice, formatPriceRange } from '../../lib/format';
 import { getComparableProductPrice } from '../../lib/priceAlerts';
@@ -164,8 +165,24 @@ export const ProductPage: React.FC = () => {
     const anyInStock = product.variants.some((v) => v.stock > 0);
     const validImages = product.images
       .map((img) => img.trim())
-      .filter((img) => img.startsWith('https://') || img.startsWith('/src/assets/') || img.startsWith('/assets/'))
-      .map((img) => (img.startsWith('/') ? `${window.location.origin}${img}` : img));
+      .filter(
+        (img) =>
+          img.startsWith('https://') ||
+          img.startsWith('/src/assets/') ||
+          img.startsWith('./src/assets/') ||
+          img.startsWith('src/assets/') ||
+          img.startsWith('/assets/') ||
+          img.startsWith('./assets/') ||
+          img.startsWith('assets/')
+      )
+      .map((img) => {
+        if (img.startsWith('https://')) return img;
+        try {
+          return new URL(resolveAssetUrl(img), window.location.href).href;
+        } catch {
+          return resolveAssetUrl(img);
+        }
+      });
 
     const pageTitle = `${product.name} — ${storeName}`;
     const pageDescription =

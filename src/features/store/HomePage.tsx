@@ -3,24 +3,25 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ChevronLeft, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 import { useStore } from '../../hooks/useStore';
 import { getTimestampMillis } from '../../lib/format';
+import { prefetchRoute } from '../../lib/prefetch';
 import { ProductCard } from '../../components/ProductCard';
 import { Button, EmptyState, ImageWithFallback, Pill, Skeleton } from '../../components/ui';
 
 const HERO_SHOWCASE_IMAGES = [
   {
-    src: '/src/assets/images/handmade_leather_bag_1795869016771.jpg',
+    src: './src/assets/images/handmade_leather_bag_1795869016771.jpg',
     alt: 'حقيبة جلد طبيعي مصنوعة يدوياً',
   },
   {
-    src: '/src/assets/images/terracotta_ceramic_vase_1795869018551.jpg',
+    src: './src/assets/images/terracotta_ceramic_vase_1795869018551.jpg',
     alt: 'مزهرية فخار يدوية',
   },
   {
-    src: '/src/assets/images/macrame_wall_hanging_1795869016990.jpg',
+    src: './src/assets/images/macrame_wall_hanging_1795869016990.jpg',
     alt: 'معلقة مكرمية يدوية',
   },
   {
-    src: '/src/assets/images/embroidered_linen_shawl_1795869017866.jpg',
+    src: './src/assets/images/embroidered_linen_shawl_1795869017866.jpg',
     alt: 'شال كتان مطرز يدوياً',
   },
 ];
@@ -84,7 +85,11 @@ export const HomePage: React.FC = () => {
               </p>
 
               <div className="flex items-center gap-4 pt-2">
-                <Button onClick={() => navigate('/shop')}>
+                <Button
+                  onMouseEnter={() => prefetchRoute('/shop')}
+                  onFocus={() => prefetchRoute('/shop')}
+                  onClick={() => navigate('/shop')}
+                >
                   تصفح كل المنتجات
                 </Button>
                 <a
@@ -101,7 +106,11 @@ export const HomePage: React.FC = () => {
                 <span className="text-label-sm text-text-muted">أقسام المتجر</span>
                 <div className="flex flex-wrap gap-2">
                   {sortedCategories.slice(0, 6).map((cat) => (
-                    <Pill key={cat.id} onClick={() => navigate(`/category/${cat.id}`)}>
+                    <Pill
+                      key={cat.id}
+                      onMouseEnter={() => prefetchRoute(`/category/${cat.id}`)}
+                      onClick={() => navigate(`/category/${cat.id}`)}
+                    >
                       {cat.name}
                     </Pill>
                   ))}
@@ -111,15 +120,17 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="md:col-span-6 lg:col-span-7 grid grid-cols-2 gap-4">
-            {HERO_SHOWCASE_IMAGES.map((item) => (
+            {HERO_SHOWCASE_IMAGES.map((item, idx) => (
               <Link
                 key={item.src}
                 to="/shop"
+                onMouseEnter={() => prefetchRoute('/shop')}
                 className="relative aspect-[4/3] rounded-md overflow-hidden border border-border bg-surface-placeholder group"
               >
                 <ImageWithFallback
                   src={item.src}
                   alt={item.alt}
+                  priority={idx < 2}
                   className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
                 />
               </Link>
@@ -130,10 +141,15 @@ export const HomePage: React.FC = () => {
         {/* MOBILE COMPACT HERO & SWIPEABLE CATEGORIES */}
         <div className="md:hidden flex flex-col gap-4">
           <div className="bg-surface border border-border rounded-md overflow-hidden">
-            <Link to="/shop" className="block aspect-[16/9] w-full bg-surface-placeholder overflow-hidden">
+            <Link
+              to="/shop"
+              onTouchStart={() => prefetchRoute('/shop')}
+              className="block aspect-[16/9] w-full bg-surface-placeholder overflow-hidden"
+            >
               <ImageWithFallback
                 src={HERO_SHOWCASE_IMAGES[0].src}
                 alt={HERO_SHOWCASE_IMAGES[0].alt}
+                priority
                 className="w-full h-full object-cover"
               />
             </Link>

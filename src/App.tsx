@@ -46,7 +46,7 @@ export default function App() {
   }
 
   const appTree = (
-    <ErrorBoundary>
+    <>
       {mapsQuotaExceeded && !quotaBannerDismissed && (
         <div
           dir="rtl"
@@ -80,21 +80,23 @@ export default function App() {
           </StoreProvider>
         </PermissionsProvider>
       </AuthProvider>
-    </ErrorBoundary>
+    </>
   );
 
-  if (!MAPS_API_KEY) {
-    return appTree;
-  }
-
   return (
-    <APIProvider
-      apiKey={MAPS_API_KEY}
-      language="ar"
-      region="EG"
-      libraries={['places', 'marker']}
-    >
-      {appTree}
-    </APIProvider>
+    <ErrorBoundary>
+      {MAPS_API_KEY ? (
+        <APIProvider
+          apiKey={MAPS_API_KEY}
+          language="ar"
+          region="EG"
+          libraries={['places', 'marker']}
+        >
+          {appTree}
+        </APIProvider>
+      ) : (
+        appTree
+      )}
+    </ErrorBoundary>
   );
 }

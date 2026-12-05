@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Package } from 'lucide-react';
+import { resolveAssetUrl } from '../../lib/assetUrl';
 
 export interface ImageWithFallbackProps {
   src?: string;
   alt: string;
   className?: string;
   fallbackLabel?: string;
+  priority?: boolean;
 }
 
 export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
@@ -13,14 +15,17 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
   alt,
   className = 'w-full h-full object-cover',
   fallbackLabel = 'صورة المنتج',
+  priority = false,
 }) => {
   const [hasError, setHasError] = useState(false);
 
+  const resolvedSrc = resolveAssetUrl(src);
+
   useEffect(() => {
     setHasError(false);
-  }, [src]);
+  }, [resolvedSrc]);
 
-  if (!src || !src.trim() || hasError) {
+  if (!resolvedSrc || hasError) {
     return (
       <div
         role="img"
@@ -35,9 +40,11 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchPriority={priority ? 'high' : 'auto'}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

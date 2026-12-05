@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, RotateCcw, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { ImageWithFallback } from './ImageWithFallback';
+import { resolveAssetUrl } from '../../lib/assetUrl';
 
 export interface ImageGalleryProps {
   images: string[];
@@ -347,7 +348,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({ images, alt }) => {
               </div>
             ) : (
               <img
-                src={currentSrc}
+                src={resolveAssetUrl(currentSrc)}
                 alt={`${alt} — عرض مكبر`}
                 draggable={false}
                 onError={() => setLightboxImgError(true)}
